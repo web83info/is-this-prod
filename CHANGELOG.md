@@ -157,3 +157,14 @@
 * **指示**: プッシュ前チェックで見つかった翻訳ファイル内の古い著者名（`Your Name`）と古い Plugin URI を修正。
 * **対応**: `languages/is-this-prod-ja.po` を `web83info` および GitHub URL に更新し、`.pot` / `.mo` / `.l10n.php` を再生成してローカルコミット。
   * 更新ファイル: `languages/*`, `CHANGELOG.md`
+
+### 21. 設定のインポート / エクスポート機能の追加（`feature/import-export-settings`）
+* **指示**: 設定を別環境へ移すためのファイル保存・コピペ両対応のインポート／エクスポート機能を `feature/` ブランチで開発。
+* **対応**:
+  * `feature/import-export-settings` ブランチを作成し、`IsThisProd\Import_Export` クラスを新設。
+  * JSON ファイルのダウンロード、クリップボードへのワンクリックコピー、`.json` ファイルアップロード、JSON テキスト貼り付けによるインポートを実装。
+  * 安全のため `debug_force_environment` はエクスポート対象外とし、`base_url` は JSON 内では平文出力・インポート時に自動で16進エンコード保存する仕様を実装。
+  * 権限・Nonce・サイズ上限（100 KB）・スキーマ・`Settings::sanitize_settings()` による検証と、一時通知バナー（transient）および確認ダイアログを実装。
+  * 翻訳ファイル（`.pot` / `.po` / `.mo` / `.l10n.php`）およびドキュメントを更新。
+  * 作成ファイル: `includes/class-import-export.php`
+  * 更新ファイル: `is-this-prod.php`, `includes/class-plugin.php`, `includes/class-settings.php`, `assets/css/settings.css`, `assets/js/settings.js`, `languages/*`, `docs/SPEC.md`, `CHANGELOG.md`

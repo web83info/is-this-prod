@@ -52,6 +52,13 @@ class Plugin {
 	private Settings $settings;
 
 	/**
+	 * Import/Export handler.
+	 *
+	 * @var Import_Export
+	 */
+	private Import_Export $import_export;
+
+	/**
 	 * Whether the plugin has been initialized.
 	 *
 	 * @var bool
@@ -75,10 +82,13 @@ class Plugin {
 	 * Constructor.
 	 */
 	private function __construct() {
-		$this->environment  = new Environment();
-		$this->settings     = new Settings( $this->environment );
-		$this->admin_bar    = new Admin_Bar( $this->environment );
-		$this->login_screen = new Login_Screen( $this->environment );
+		$this->environment   = new Environment();
+		$this->settings      = new Settings( $this->environment );
+		$this->import_export = new Import_Export( $this->environment, $this->settings );
+		$this->admin_bar     = new Admin_Bar( $this->environment );
+		$this->login_screen  = new Login_Screen( $this->environment );
+
+		$this->settings->set_import_export( $this->import_export );
 	}
 
 	/**
@@ -92,6 +102,7 @@ class Plugin {
 		}
 
 		$this->settings->register();
+		$this->import_export->register();
 		$this->admin_bar->register();
 		$this->login_screen->register();
 

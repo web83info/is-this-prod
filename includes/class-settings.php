@@ -91,12 +91,29 @@ class Settings {
 	private Environment $environment;
 
 	/**
+	 * Import/Export handler.
+	 *
+	 * @var Import_Export|null
+	 */
+	private ?Import_Export $import_export = null;
+
+	/**
 	 * Constructor.
 	 *
 	 * @param Environment $environment Environment service.
 	 */
 	public function __construct( Environment $environment ) {
 		$this->environment = $environment;
+	}
+
+	/**
+	 * Set the Import/Export handler instance.
+	 *
+	 * @param Import_Export $import_export Import/Export handler.
+	 * @return void
+	 */
+	public function set_import_export( Import_Export $import_export ): void {
+		$this->import_export = $import_export;
 	}
 
 	/**
@@ -178,6 +195,16 @@ class Settings {
 			array( 'wp-color-picker' ),
 			IS_THIS_PROD_VERSION,
 			true
+		);
+
+		wp_localize_script(
+			'is-this-prod-settings',
+			'isThisProdSettings',
+			array(
+				'copiedText'        => __( 'Copied!', 'is-this-prod' ),
+				'copyFailedText'    => __( 'Failed to copy. Please copy manually.', 'is-this-prod' ),
+				'importConfirmText' => __( 'Importing will overwrite your current plugin settings. Continue?', 'is-this-prod' ),
+			)
 		);
 	}
 
@@ -732,6 +759,11 @@ class Settings {
 		?>
 		<div class="wrap">
 			<h1><?php echo esc_html( get_admin_page_title() ); ?></h1>
+			<?php
+			if ( null !== $this->import_export ) {
+				$this->import_export->render_notice();
+			}
+			?>
 			<?php if ( ! empty( $current['is_forced'] ) ) : ?>
 				<div class="notice notice-warning inline">
 					<p>
@@ -846,6 +878,12 @@ class Settings {
 
 				<?php submit_button(); ?>
 			</form>
+
+			<?php
+			if ( null !== $this->import_export ) {
+				$this->import_export->render_box();
+			}
+			?>
 		</div>
 		<?php
 	}

@@ -136,5 +136,58 @@
 				}
 			});
 		}
+
+		// Copy exported JSON to clipboard.
+		var i18n = window.isThisProdSettings || {};
+		var copyTimer = null;
+
+		$('.is-this-prod-copy-json').on('click', function () {
+			var $textarea = $('#is-this-prod-export-json');
+			var $status = $('.is-this-prod-copy-status');
+			var text = $textarea.val();
+
+			if (!text) {
+				return;
+			}
+
+			function showStatus(message) {
+				$status.text(message);
+				if (copyTimer) {
+					window.clearTimeout(copyTimer);
+				}
+				copyTimer = window.setTimeout(function () {
+					$status.text('');
+				}, 2500);
+			}
+
+			if (navigator.clipboard && navigator.clipboard.writeText) {
+				navigator.clipboard
+					.writeText(text)
+					.then(function () {
+						showStatus(i18n.copiedText || 'Copied!');
+					})
+					.catch(function () {
+						showStatus(i18n.copyFailedText || 'Failed to copy.');
+					});
+			} else {
+				$textarea.trigger('focus').trigger('select');
+				try {
+					document.execCommand('copy');
+					showStatus(i18n.copiedText || 'Copied!');
+				} catch (e) {
+					showStatus(i18n.copyFailedText || 'Failed to copy.');
+				}
+			}
+		});
+
+		// Confirm before overwriting settings on import.
+		$('.is-this-prod-import-form').on('submit', function (event) {
+			var message =
+				i18n.importConfirmText ||
+				'Importing will overwrite your current plugin settings. Continue?';
+			if (!window.confirm(message)) {
+				event.preventDefault();
+			}
+		});
 	});
 })(jQuery);

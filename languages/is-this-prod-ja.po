@@ -253,3 +253,107 @@ msgstr "現在のページパスを保持したままこの環境へ移動する
 #, php-format
 msgid "Open in %s"
 msgstr "%s で開く"
+
+#: includes/class-import-export.php
+msgid "You do not have permission to export settings."
+msgstr "設定をエクスポートする権限がありません。"
+
+#: includes/class-import-export.php
+msgid "You do not have permission to import settings."
+msgstr "設定をインポートする権限がありません。"
+
+#: includes/class-import-export.php
+msgid "Import failed: JSON data exceeds the maximum allowed size (100 KB)."
+msgstr "インポートに失敗しました: JSON データが上限サイズ（100 KB）を超えています。"
+
+#: includes/class-import-export.php
+msgid "Import failed: invalid JSON format."
+msgstr "インポートに失敗しました: JSON の形式が正しくありません。"
+
+#: includes/class-import-export.php
+msgid "Import failed: this JSON does not appear to be an Is This Prod? settings export."
+msgstr "インポートに失敗しました: Is This Prod? の設定エクスポート用 JSON ではありません。"
+
+#: includes/class-import-export.php
+msgid "Settings imported successfully."
+msgstr "設定をインポートしました。"
+
+#: includes/class-import-export.php
+msgid "Import failed: unable to upload the selected file."
+msgstr "インポートに失敗しました: 選択したファイルをアップロードできませんでした。"
+
+#: includes/class-import-export.php
+msgid "Import failed: please upload a .json file."
+msgstr "インポートに失敗しました: .json ファイルをアップロードしてください。"
+
+#: includes/class-import-export.php
+msgid "Import failed: file is empty or exceeds the maximum allowed size (100 KB)."
+msgstr "インポートに失敗しました: ファイルが空か、上限サイズ（100 KB）を超えています。"
+
+#: includes/class-import-export.php
+msgid "Import failed: uploaded file could not be verified."
+msgstr "インポートに失敗しました: アップロードされたファイルを検証できませんでした。"
+
+#: includes/class-import-export.php
+msgid "Import failed: could not initialize the WordPress filesystem."
+msgstr "インポートに失敗しました: WordPress ファイルシステムを初期化できませんでした。"
+
+#: includes/class-import-export.php
+msgid "Import failed: the uploaded file is empty."
+msgstr "インポートに失敗しました: アップロードされたファイルが空です。"
+
+#: includes/class-import-export.php
+msgid "Import failed: please select a JSON file or paste JSON text."
+msgstr "インポートに失敗しました: JSON ファイルを選択するか、JSON テキストを貼り付けてください。"
+
+#: includes/class-import-export.php
+msgid "Import / Export"
+msgstr "インポート / エクスポート"
+
+#: includes/class-import-export.php
+msgid "Transfer your plugin settings to another environment by downloading a JSON file or copying and pasting the JSON text. Debug override is excluded for safety."
+msgstr "JSON ファイルのダウンロード、または JSON テキストのコピー＆ペーストによって、プラグイン設定を別環境へ移行できます。安全のため、デバッグ用の強制表示設定はエクスポート対象から除外されます。"
+
+#: includes/class-import-export.php
+msgid "Export Settings"
+msgstr "設定をエクスポート"
+
+#: includes/class-import-export.php
+msgid "Exported JSON"
+msgstr "エクスポートされた JSON"
+
+#: includes/class-import-export.php
+msgid "Download JSON File"
+msgstr "JSON ファイルをダウンロード"
+
+#: includes/class-import-export.php
+msgid "Copy JSON"
+msgstr "JSON をコピー"
+
+#: includes/class-import-export.php
+msgid "Import Settings"
+msgstr "設定をインポート"
+
+#: includes/class-import-export.php
+msgid "Upload JSON File"
+msgstr "JSON ファイルをアップロード"
+
+#: includes/class-import-export.php
+msgid "Or Paste JSON Text"
+msgstr "または JSON テキストを貼り付け"
+
+#: includes/class-import-export.php
+msgid "Importing will overwrite your current plugin settings. If both a file and text are provided, the uploaded file takes priority."
+msgstr "インポートを実行すると現在のプラグイン設定が上書きされます。ファイルとテキストの両方が指定された場合は、アップロードされたファイルが優先されます。"
+
+#: includes/class-settings.php
+msgid "Copied!"
+msgstr "コピーしました！"
+
+#: includes/class-settings.php
+msgid "Failed to copy. Please copy manually."
+msgstr "コピーに失敗しました。手動でコピーしてください。"
+
+#: includes/class-settings.php
+msgid "Importing will overwrite your current plugin settings. Continue?"
+msgstr "インポートすると現在のプラグイン設定が上書きされます。続行しますか？"
