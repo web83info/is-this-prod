@@ -461,9 +461,12 @@ class Settings {
 				? sanitize_hex_color( wp_unslash( $raw['text_color'] ) )
 				: '';
 
-			$base_url_encoded = isset( $raw['base_url'] ) && is_string( $raw['base_url'] )
-				? Environment::encode_url( wp_unslash( $raw['base_url'] ) )
-				: '';
+			$base_url_encoded = '';
+			if ( array_key_exists( 'base_url', $raw ) && is_string( $raw['base_url'] ) ) {
+				$base_url_encoded = Environment::encode_url( wp_unslash( $raw['base_url'] ) );
+			} elseif ( isset( $raw['base_url_encoded'] ) && is_string( $raw['base_url_encoded'] ) ) {
+				$base_url_encoded = Environment::encode_url( Environment::decode_url( $raw['base_url_encoded'] ) );
+			}
 
 			$sanitized['environments'][ $env_key ] = array(
 				'show_admin_bar'   => ! empty( $raw['show_admin_bar'] ),
