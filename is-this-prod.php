@@ -26,6 +26,7 @@ define( 'IS_THIS_PROD_URL', plugin_dir_url( __FILE__ ) );
 
 require_once IS_THIS_PROD_DIR . 'includes/class-environment.php';
 require_once IS_THIS_PROD_DIR . 'includes/class-settings.php';
+require_once IS_THIS_PROD_DIR . 'includes/class-import-export.php';
 require_once IS_THIS_PROD_DIR . 'includes/class-admin-bar.php';
 require_once IS_THIS_PROD_DIR . 'includes/class-login-screen.php';
 require_once IS_THIS_PROD_DIR . 'includes/class-plugin.php';
