@@ -4,7 +4,7 @@ Tags: environment, staging, production, admin bar, login
 Requires at least: 5.5
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.2.1
+Stable tag: 1.0.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -12,22 +12,82 @@ Displays the current WordPress environment (Local, Development, Staging, Product
 
 == Description ==
 
-**Is This Prod?** helps you immediately recognize which WordPress environment you are working on by displaying a color-coded badge in the admin bar and a banner on the login screen.
+**Is This Prod?** answers the question every WordPress developer and site manager asks before clicking "Update": *"Wait — is this production?"*
 
-It uses WordPress's built-in `wp_get_environment_type()` function (`WP_ENVIRONMENT_TYPE` constant) to detect:
+By displaying a customizable, color-coded badge in the WordPress admin bar and a banner on the login screen, it helps prevent accidental edits, plugin updates, or content deletions on live sites.
 
-* Local
-* Development
-* Staging
-* Production
+= Key Features =
+
+* **Standard Environment Detection**: Uses WordPress's built-in `wp_get_environment_type()` (`WP_ENVIRONMENT_TYPE` constant) to detect **Local**, **Development**, **Staging**, and **Production**.
+* **Independent Labels & Shared Colors**: Customize the text for the admin bar and the login screen independently for each environment, while sharing background and text colors via the native WordPress color picker.
+* **Per-Environment Visibility**: Turn the admin bar badge or login screen banner on or off individually for each environment (for example, hide the badge on Production while keeping it on Staging and Local).
+* **Role-Based Admin Bar Visibility**: Choose which roles can see the admin bar badge — Administrators only (default), Editors and above, Authors and above, or All logged-in users.
+* **Hover Developer Info (Administrators Only)**: Hover over the admin bar badge to view `WP_ENVIRONMENT_TYPE`, Search Engine visibility (`blog_public`), `WP_DEBUG` / `WP_DEBUG_LOG` status, WordPress version, PHP version, active theme (with parent theme), and quick links to Plugin Settings and Site Health. Potential misconfigurations (such as `WP_DEBUG` enabled on Production or search engines discouraged on Production) are highlighted in a warning color.
+* **Quick Environment Switcher**: Register a Base URL per environment to jump to the same page path and query string in another environment in a new tab. Base URLs are stored hex-encoded so deployment search-and-replace tools will not overwrite them.
+* **Tabbed Settings UI & Live Preview**: Manage all environments cleanly under **Settings > Is This Prod?** with real-time previews of both the admin bar badge and login screen banner.
+* **Debug Environment Override**: Temporarily force another environment from the settings screen to preview badges and banners without editing `wp-config.php`.
+* **JSON Import & Export**: Transfer settings across sites via downloadable JSON files or copy-and-paste text. Debug overrides are automatically excluded for safety.
+* **Clean Uninstall (Opt-In)**: Optionally remove all saved plugin settings from the database upon uninstallation (multisite-aware).
+
+= Developer Filters =
+
+Customize behavior from your theme or MU-plugin using the built-in filter hooks:
+
+* `is_this_prod_environment_type` — Override the detected environment slug (e.g., detect by hostname).
+* `is_this_prod_environment_config` — Modify the resolved label, colors, visibility, or CSS class.
+* `is_this_prod_show_in_admin_bar` — Control whether the badge appears in the admin bar.
+* `is_this_prod_show_on_login` — Control whether the banner appears on the login screen.
+* `is_this_prod_show_dev_info` — Control who sees the hover developer info dropdown.
+* `is_this_prod_dev_info_items` — Add, edit, or reorder items in the hover developer info dropdown.
 
 == Installation ==
 
-1. Upload the `is-this-prod` folder to the `/wp-content/plugins/` directory.
-2. Activate the plugin through the 'Plugins' menu in WordPress.
-3. Define `WP_ENVIRONMENT_TYPE` in your `wp-config.php` (e.g., `define( 'WP_ENVIRONMENT_TYPE', 'staging' );`).
+1. Upload the `is-this-prod` folder to the `/wp-content/plugins/` directory, or upload `is-this-prod.zip` via **Plugins > Add New > Upload Plugin**.
+2. Activate the plugin through the **Plugins** screen in WordPress.
+3. Define `WP_ENVIRONMENT_TYPE` in your `wp-config.php` file:
+
+`define( 'WP_ENVIRONMENT_TYPE', 'staging' ); // local, development, staging, or production`
+
+4. Visit **Settings > Is This Prod?** to customize labels, colors, visibility, Base URLs, and import/export settings.
+
+== Frequently Asked Questions ==
+
+= How does the plugin detect the current environment? =
+
+It uses WordPress's standard `wp_get_environment_type()` function, which reads the `WP_ENVIRONMENT_TYPE` constant in `wp-config.php`. If the constant is not defined, WordPress defaults to `production`. You can also override detection using the `is_this_prod_environment_type` filter.
+
+= Can I hide the badge on Production or show it only to administrators? =
+
+Yes. Each environment tab has independent checkboxes for **Show in Admin Bar** and **Show on Login Screen**. Under **General**, you can also choose which user roles see the admin bar badge (defaults to Administrators only). Technical details in the hover dropdown are always restricted to administrators by default.
+
+= Why are Base URLs stored encoded? =
+
+When deploying databases between environments with tools such as WP-CLI `search-replace` or migration plugins, plain-text URLs stored in `wp_options` are often rewritten unintentionally. Encoding Base URLs in the database protects your environment switcher links from being altered during deployments.
+
+= Can I preview another environment without editing wp-config.php? =
+
+Yes. Use the **Force Environment** option in the **Debug** section on the settings page to temporarily display another environment's badge and login banner. A warning notice is shown while the override is active so you will not forget to switch back to Auto-detect.
+
+= Can I transfer my settings to another WordPress site? =
+
+Yes. Use the **Import / Export** section at the bottom of the settings page to download a JSON file or copy the JSON text, then upload or paste it on another site.
+
+= Will my settings be deleted when I uninstall the plugin? =
+
+By default, your settings are preserved in case you reinstall the plugin. If you want all plugin data removed on uninstall, check **Delete all plugin settings when uninstalling this plugin** under **General** before deleting the plugin.
+
+== Screenshots ==
+
+1. Color-coded environment badge in the WordPress admin bar with hover developer details and quick environment switcher.
+2. Environment banner displayed above the WordPress login form.
+3. Tabbed settings page with real-time live preview for each environment.
+4. General visibility, debug override, and JSON import/export settings.
 
 == Changelog ==
+
+= 1.0.0 =
+* First stable release prepared for WordPress.org Plugin Directory submission.
+* Expanded plugin documentation, FAQ, and screenshot descriptions in readme.txt.
 
 = 0.2.1 =
 * Fixed an issue where environment Base URLs were cleared during settings import due to double sanitization.
@@ -38,4 +98,12 @@ It uses WordPress's built-in `wp_get_environment_type()` function (`WP_ENVIRONME
 * Added GitHub Actions workflow to attach an installable plugin ZIP on tagged releases.
 
 = 0.1.0 =
-* Initial release.
+* Initial release with environment detection, customizable admin bar badge and login banner, hover developer info, quick environment switcher, role-based visibility, debug override, tabbed settings UI with live preview, and opt-in clean uninstall.
+
+== Upgrade Notice ==
+
+= 1.0.0 =
+First stable release with complete documentation and WordPress.org readiness.
+
+= 0.2.1 =
+Fixes an issue where Base URLs were not preserved when importing settings via JSON.

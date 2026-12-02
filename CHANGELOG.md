@@ -198,3 +198,15 @@
   * バージョンを `0.2.1` へ更新し、翻訳ファイル再生成・WPCS／PHP 構文チェックを実施。
   * `main` と `develop` へ `--no-ff` マージし、注釈付きタグ `v0.2.1` を作成して GitHub へプッシュ。
   * 更新ファイル: `is-this-prod.php`, `readme.txt`, `docs/SPEC.md`, `languages/*`, `CHANGELOG.md`
+
+### 26. WordPress.org 公式申請に向けた `readme.txt` の拡充
+* **指示**: WordPress 公式プラグイン登録に向けて `readme.txt` を充実させる。
+* **対応**: 全機能説明、開発者向けフィルターフック一覧、FAQ（6問）、Screenshots（4項目）、Upgrade Notice を追記し、WordPress.org 公式ディレクトリ基準に合わせて整備。
+  * 更新ファイル: `readme.txt`, `CHANGELOG.md`
+
+### 27. v1.0.0 正式リリース（`release/v1.0.0`）
+* **指示**: Plugin Check 通過を確認し、WordPress.org 申請用として `v1.0.0` をリリース。
+* **対応**:
+  * バージョンを `1.0.0` へ更新し、翻訳ファイル再生成・WPCS／PHP 構文チェックを実施。
+  * `main` と `develop` へ `--no-ff` マージし、注釈付きタグ `v1.0.0` を作成して GitHub へプッシュ（配布用 `is-this-prod.zip` を自動ビルド）。
+  * 更新ファイル: `is-this-prod.php`, `readme.txt`, `docs/SPEC.md`, `languages/*`, `CHANGELOG.md`
