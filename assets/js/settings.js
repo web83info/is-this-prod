@@ -47,9 +47,33 @@
 		}
 	}
 
+	function syncAdminBarPreviewColors() {
+		var adminBar = document.getElementById('wpadminbar');
+		if (!adminBar || !window.getComputedStyle) {
+			return;
+		}
+
+		var barStyles = window.getComputedStyle(adminBar);
+		var bgColor = barStyles.backgroundColor;
+
+		if (bgColor && bgColor !== 'transparent' && bgColor !== 'rgba(0, 0, 0, 0)') {
+			$('.is-this-prod-preview-stage--admin-bar').css('background-color', bgColor);
+		}
+
+		var sampleItem = adminBar.querySelector('.ab-item');
+		if (sampleItem) {
+			var itemColor = window.getComputedStyle(sampleItem).color;
+			if (itemColor) {
+				$('.is-this-prod-preview-wp-mock').css('color', itemColor);
+			}
+		}
+	}
+
 	$(function () {
 		var $tabs = $('.is-this-prod-tab');
 		var $panels = $('.is-this-prod-tab-panel');
+
+		syncAdminBarPreviewColors();
 
 		// Color pickers with live preview and tab dot sync.
 		$('.is-this-prod-color-picker').each(function () {
