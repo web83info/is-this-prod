@@ -168,3 +168,13 @@
   * 翻訳ファイル（`.pot` / `.po` / `.mo` / `.l10n.php`）およびドキュメントを更新。
   * 作成ファイル: `includes/class-import-export.php`
   * 更新ファイル: `is-this-prod.php`, `includes/class-plugin.php`, `includes/class-settings.php`, `assets/css/settings.css`, `assets/js/settings.js`, `languages/*`, `docs/SPEC.md`, `CHANGELOG.md`
+
+### 22. v0.2.0 リリース＆GitHub Actions 自動 ZIP リリース導入（`release/v0.2.0`）
+* **指示**: マージ済みローカルブランチ `feature/import-export-settings` を削除し、GitHub Release でインストール用 ZIP をダウンロード可能にした上で `v0.2.0` を Git Flow でリリース。
+* **対応**:
+  * マージ済みの `feature/import-export-settings` を削除し、`release/v0.2.0` ブランチを作成。
+  * `.github/workflows/release.yml` を追加し、`v*` タグのプッシュ時に不要ファイルを除外した `is-this-prod.zip` を自動ビルドして GitHub Release に添付する仕組みを構築。
+  * バージョンを `0.2.0` へ更新（`is-this-prod.php`, `readme.txt`, `docs/SPEC.md`, `languages/*`, `CHANGELOG.md`）。
+  * `main` と `develop` へ `--no-ff` マージし、注釈付きタグ `v0.2.0` を作成して GitHub へプッシュ。
+  * 作成ファイル: `.github/workflows/release.yml`
+  * 更新ファイル: `is-this-prod.php`, `readme.txt`, `docs/SPEC.md`, `languages/*`, `CHANGELOG.md`

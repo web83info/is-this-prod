@@ -1,0 +1,40 @@
+name: Release Plugin ZIP
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build installable WordPress plugin ZIP
+        run: |
+          mkdir -p build/is-this-prod
+          rsync -a \
+            --exclude='.git' \
+            --exclude='.github' \
+            --exclude='.gitignore' \
+            --exclude='.DS_Store' \
+            --exclude='build' \
+            --exclude='docs' \
+            --exclude='README.md' \
+            --exclude='CHANGELOG.md' \
+            ./ build/is-this-prod/
+          (cd build && zip -r ../is-this-prod.zip is-this-prod)
+
+      - name: Create GitHub Release and attach ZIP
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release create "${GITHUB_REF_NAME}" is-this-prod.zip \
+            --title "Is This Prod? ${GITHUB_REF_NAME}" \
+            --generate-notes
