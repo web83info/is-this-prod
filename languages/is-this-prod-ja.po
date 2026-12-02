@@ -1,11 +1,11 @@
-# Copyright (C) 2026 Your Name
+# Copyright (C) 2026 web83info
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
 "Project-Id-Version: Is This Prod? 0.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/is-this-prod\n"
 "POT-Creation-Date: 2026-12-01T14:32:08+00:00\n"
-"PO-Revision-Date: 2026-12-01 23:32+0900\n"
+"PO-Revision-Date: 2026-12-02 11:20+0900\n"
 "Last-Translator: \n"
 "Language-Team: Japanese\n"
 "Language: ja\n"
@@ -24,8 +24,8 @@ msgstr "Is This Prod?"
 
 #. Plugin URI of the plugin
 #: is-this-prod.php
-msgid "https://wordpress.org/plugins/is-this-prod/"
-msgstr "https://wordpress.org/plugins/is-this-prod/"
+msgid "https://github.com/web83info/is-this-prod"
+msgstr "https://github.com/web83info/is-this-prod"
 
 #. Description of the plugin
 #: is-this-prod.php
@@ -34,8 +34,8 @@ msgstr "現在の WordPress 稼働環境（ローカル・開発・検証・本�
 
 #. Author of the plugin
 #: is-this-prod.php
-msgid "Your Name"
-msgstr "Your Name"
+msgid "web83info"
+msgstr "web83info"
 
 #. translators: %s: Environment label.
 #: includes/class-admin-bar.php:131

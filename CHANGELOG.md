@@ -152,3 +152,8 @@
   * `git init -b main`、リモート `origin`（`https://github.com/web83info/is-this-prod.git`）の登録、および初回コミットを実施。
   * 作成ファイル: `.gitignore`, `README.md`
   * 更新ファイル: `is-this-prod.php`, `CHANGELOG.md`
+
+### 20. 翻訳ファイル内の著者名・Plugin URI 更新
+* **指示**: プッシュ前チェックで見つかった翻訳ファイル内の古い著者名（`Your Name`）と古い Plugin URI を修正。
+* **対応**: `languages/is-this-prod-ja.po` を `web83info` および GitHub URL に更新し、`.pot` / `.mo` / `.l10n.php` を再生成してローカルコミット。
+  * 更新ファイル: `languages/*`, `CHANGELOG.md`
