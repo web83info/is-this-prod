@@ -210,3 +210,10 @@
   * バージョンを `1.0.0` へ更新し、翻訳ファイル再生成・WPCS／PHP 構文チェックを実施。
   * `main` と `develop` へ `--no-ff` マージし、注釈付きタグ `v1.0.0` を作成して GitHub へプッシュ（配布用 `is-this-prod.zip` を自動ビルド）。
   * 更新ファイル: `is-this-prod.php`, `readme.txt`, `docs/SPEC.md`, `languages/*`, `CHANGELOG.md`
+
+### 28. 管理バープレビューへのユーザー管理画面配色の反映（`feature/preview-admin-color-scheme`）
+* **指示**: 管理バープレビューの背景色が黒固定になっているため、ユーザー設定で指定した管理画面の配色を反映してほしい。
+* **対応**:
+  * `assets/js/settings.js` に `syncAdminBarPreviewColors()` を追加し、実際に描画されている `#wpadminbar` の背景色と `#wpadminbar .ab-item` の文字色を `getComputedStyle()` で取得してプレビューへ反映（標準9配色・カスタム配色すべてに対応）。
+  * ライト配色など明るい背景でも境界が見やすいよう、`assets/css/settings.css` の管理バープレビューに薄いボーダーを追加。
+  * 更新ファイル: `assets/js/settings.js`, `assets/css/settings.css`, `docs/SPEC.md`, `CHANGELOG.md`

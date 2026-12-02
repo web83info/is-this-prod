@@ -87,6 +87,7 @@
 
 .is-this-prod-preview-stage--admin-bar {
 	background-color: #1d2327;
+	border: 1px solid rgba(0, 0, 0, 0.12);
 	gap: 12px;
 }
 
