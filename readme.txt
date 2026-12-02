@@ -4,7 +4,7 @@ Tags: environment, staging, production, admin bar, login
 Requires at least: 5.5
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.2.0
+Stable tag: 0.2.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -28,6 +28,10 @@ It uses WordPress's built-in `wp_get_environment_type()` function (`WP_ENVIRONME
 3. Define `WP_ENVIRONMENT_TYPE` in your `wp-config.php` (e.g., `define( 'WP_ENVIRONMENT_TYPE', 'staging' );`).
 
 == Changelog ==
+
+= 0.2.1 =
+* Fixed an issue where environment Base URLs were cleared during settings import due to double sanitization.
+* Improved pasted JSON import handling to preserve special characters and percent-encoded URLs.
 
 = 0.2.0 =
 * Added JSON settings export (download file / copy to clipboard) and import (upload file / paste text).

@@ -191,3 +191,10 @@
   * `update_option()` 実行時に `register_setting()` の `sanitize_settings()` が二重実行され、`base_url` が存在しない 2 回目のサニタイズで `base_url_encoded` が空文字に上書きされていた問題を修正（`base_url` が未指定でも `base_url_encoded` を検証・保持するよう冪等化）。
   * コピペによる JSON インポート時に `sanitize_textarea_field()` がパーセントエンコード記号等を破壊しないよう、生の JSON 文字列を `wp_unslash()` のみで `json_decode()` に渡し、デコード後に `Settings::sanitize_settings()` で各項目をサニタイズするよう修正。
   * 更新ファイル: `includes/class-settings.php`, `includes/class-import-export.php`, `CHANGELOG.md`
+
+### 25. v0.2.1 パッチリリース（`release/v0.2.1`）
+* **指示**: ベース URL インポート修正を `v0.2.1` としてリリース。
+* **対応**:
+  * バージョンを `0.2.1` へ更新し、翻訳ファイル再生成・WPCS／PHP 構文チェックを実施。
+  * `main` と `develop` へ `--no-ff` マージし、注釈付きタグ `v0.2.1` を作成して GitHub へプッシュ。
+  * 更新ファイル: `is-this-prod.php`, `readme.txt`, `docs/SPEC.md`, `languages/*`, `CHANGELOG.md`
