@@ -334,9 +334,11 @@ class Import_Export {
 			return trim( $contents );
 		}
 
-		$pasted = isset( $_POST['is_this_prod_import_json'] ) && is_string( $_POST['is_this_prod_import_json'] )
-			? trim( sanitize_textarea_field( wp_unslash( $_POST['is_this_prod_import_json'] ) ) )
-			: '';
+		$pasted = '';
+		if ( isset( $_POST['is_this_prod_import_json'] ) && is_string( $_POST['is_this_prod_import_json'] ) ) {
+			// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Raw JSON string decoded via json_decode() and sanitized field-by-field via Settings::sanitize_settings().
+			$pasted = trim( (string) wp_unslash( $_POST['is_this_prod_import_json'] ) );
+		}
 		// phpcs:enable WordPress.Security.NonceVerification.Missing
 
 		if ( '' === $pasted ) {
