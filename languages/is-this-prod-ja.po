@@ -2,7 +2,7 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Is This Prod? 0.2.1\n"
+"Project-Id-Version: Is This Prod? 1.0.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/is-this-prod\n"
 "POT-Creation-Date: 2026-12-01T14:32:08+00:00\n"
 "PO-Revision-Date: 2026-12-02 11:20+0900\n"
