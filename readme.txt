@@ -4,7 +4,7 @@ Tags: environment, staging, production, admin bar, login
 Requires at least: 5.5
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -84,6 +84,9 @@ By default, your settings are preserved in case you reinstall the plugin. If you
 4. General visibility, debug override, and JSON import/export settings.
 
 == Changelog ==
+
+= 1.0.1 =
+* Synced the admin bar live preview background and text colors on the settings page with the current user's WordPress admin color scheme.
 
 = 1.0.0 =
 * First stable release prepared for WordPress.org Plugin Directory submission.
