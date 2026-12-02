@@ -178,3 +178,9 @@
   * `main` と `develop` へ `--no-ff` マージし、注釈付きタグ `v0.2.0` を作成して GitHub へプッシュ。
   * 作成ファイル: `.github/workflows/release.yml`
   * 更新ファイル: `is-this-prod.php`, `readme.txt`, `docs/SPEC.md`, `languages/*`, `CHANGELOG.md`
+
+### 23. リリース手順書（`docs/RELEASE.md`）の作成
+* **指示**: 次回リリース時の手順をまとめ、`docs/RELEASE.md` としてリポジトリに保存。
+* **対応**: Git Flow ＋ GitHub Actions（自動 ZIP ビルド）によるリリース手順書 `docs/RELEASE.md` を作成し、`develop` ブランチへコミット・プッシュ。
+  * 作成ファイル: `docs/RELEASE.md`
+  * 更新ファイル: `CHANGELOG.md`
