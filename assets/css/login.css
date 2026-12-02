@@ -1,0 +1,14 @@
+/* Is This Prod? - Login Screen Styles */
+
+.is-this-prod-login-banner {
+	margin: 0 0 16px;
+	padding: 10px 14px;
+	border-radius: 4px;
+	text-align: center;
+	font-size: 13px;
+	font-weight: 600;
+	letter-spacing: 0.03em;
+	color: #ffffff;
+	background-color: #646970;
+	box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}

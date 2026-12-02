@@ -1,0 +1,154 @@
+# 更新履歴（指示・対応ログ）
+
+このファイルは、`Is This Prod?`（`is-this-prod`）の開発におけるユーザー指示と対応内容を時系列で記録し、更新履歴を管理するためのログです。
+
+---
+
+## 2026-12-01
+
+### 1. プラグイン名の考案・決定
+* **指示**: WordPressの稼働環境（開発・検証・本番）をログイン画面とWP管理バーに表示するプラグインの名前を考案。さらにユニーク系を深掘り。
+* **対応**: 切り口別にネーミング案を提案し、ユニーク系の候補から **`Is This Prod?`（スラッグ: `is-this-prod`）** を選定。
+
+### 2. WordPress.org 公式ディレクトリの重複確認
+* **指示**: `is-this-prod` が WordPress 公式プラグインと重複しないか確認。
+* **対応**: WordPress.org Plugins API・公式 SVN リポジトリ（`plugins.svn.wordpress.org/is-this-prod/`）・Web検索を確認し、未登録（空き状態）であることを確認。
+
+### 3. プラグイン雛形の作成（クラス化）
+* **指示**: クラス構成でプラグインの雛形を作成。
+* **対応**: 名前空間 `IsThisProd` を用いたクラス構成でプラグイン雛形を作成（PHP 7.4 構文チェック済み）。
+  * 作成ファイル:
+    * `is-this-prod.php`
+    * `includes/class-plugin.php`（`IsThisProd\Plugin`）
+    * `includes/class-environment.php`（`IsThisProd\Environment`）
+    * `includes/class-admin-bar.php`（`IsThisProd\Admin_Bar`）
+    * `includes/class-login-screen.php`（`IsThisProd\Login_Screen`）
+    * `assets/css/admin-bar.css` / `assets/css/login.css`
+    * `readme.txt`
+
+### 4. 日本語仕様書の作成
+* **指示**: プラグインの仕様を日本語でもファイルにまとめる。
+* **対応**: 機能仕様・クラス構成・フィルターフック一覧・使い方をまとめた `SPEC.md` を作成。
+  * 作成ファイル: `SPEC.md`
+
+### 5. 管理画面の設定ページ追加（表示テキスト変更機能）
+* **指示**: 管理画面「設定」のサブメニューとして設定画面を作成し、ログイン画面や管理バーに表示されるテキストを変更できるようにする。
+* **対応**: `IsThisProd\Settings` クラスを新設し、WordPress Settings API で環境ごとの表示テキストを `is_this_prod_settings` オプションに保存・反映する機能を実装。プラグイン一覧への「Settings」リンクも追加。
+  * 作成ファイル: `includes/class-settings.php`
+  * 更新ファイル: `is-this-prod.php`, `includes/class-plugin.php`, `includes/class-environment.php`, `SPEC.md`
+
+### 6. 管理バー／ログイン画面テキストの独立編集＆背景色・文字色設定の追加
+* **指示**: ログイン画面と管理バーで独立してテキストを編集可能にする。背景色・文字色を変更可能にし、色の設定はログイン画面と管理バーで共通にする。
+* **対応**:
+  * 環境（`local` / `development` / `staging` / `production`）ごとに、管理バー用テキスト・ログイン画面用テキスト・背景色・文字色の4項目を設定可能に拡張。
+  * 色選択に WordPress 標準 `wp-color-picker` を導入（`assets/js/settings.js`）。
+  * 管理バー・ログイン画面の両方で `wp_add_inline_style()` により共通の背景色・文字色を反映するよう変更し、CSSのハードコード色ルールおよび `text-transform: uppercase;` を削除。
+  * 作成ファイル: `assets/js/settings.js`
+  * 更新ファイル: `includes/class-settings.php`, `includes/class-environment.php`, `includes/class-admin-bar.php`, `includes/class-login-screen.php`, `assets/css/admin-bar.css`, `assets/css/login.css`, `SPEC.md`
+
+### 7. 更新履歴ログ管理の開始
+* **指示**: これまでと今後の指示・対応をファイルに記録し、更新履歴管理に使う。
+* **対応**: 本ファイル（`CHANGELOG.md`）を作成。以降の変更時も随時追記する。
+  * 作成ファイル: `CHANGELOG.md`
+
+### 8. 環境ごとの表示 ON/OFF 選択機能の追加
+* **指示**: 環境ごとにログイン画面のメッセージや管理バーのバッジを表示するかどうか選択できるようにする（例: 本番環境ではバッジを表示しないなど）。
+* **対応**:
+  * 各環境（`local` / `development` / `staging` / `production`）の設定項目に `show_admin_bar`（管理バーに表示）と `show_login`（ログイン画面に表示）のチェックボックスを追加（デフォルトはいずれも ON）。
+  * `Admin_Bar::should_display()` および `Login_Screen::should_display()` が各環境の表示設定を参照するように更新（既存のフィルターフックによる上書きも維持）。
+  * 更新ファイル: `includes/class-environment.php`, `includes/class-settings.php`, `includes/class-admin-bar.php`, `includes/class-login-screen.php`, `SPEC.md`, `CHANGELOG.md`
+
+### 9. オプションページのタブ切り替えUI化
+* **指示**: オプションページが縦に長くなったため、見やすくする方法を提案してほしい → 提案のうち「案1: タブ切り替え式（JS切り替え・一括保存）」を選択。
+* **対応**:
+  * WordPress 標準 `.nav-tab-wrapper` を用いた環境別タブ切り替えUIを実装（1フォームで全環境を一括保存可能）。
+  * 初期表示時は現在検出されている環境のタブを自動でアクティブにし、`Current` バッジを付与。
+  * 各タブに背景色のカラードットを表示し、カラーピッカーでの色変更時にリアルタイム連動するように実装。
+  * 保存後のリロード時も `sessionStorage` で直前に開いていたタブを復元。
+  * 作成ファイル: `assets/css/settings.css`
+  * 更新ファイル: `includes/class-settings.php`, `assets/js/settings.js`, `SPEC.md`, `CHANGELOG.md`
+
+### 10. 管理バーバッジのホバー開発情報ドロップダウン追加
+* **指示**: 管理バーのバッジにマウスホバーするとサイト開発に関連した情報が表示されるようにしたい → おすすめセットで実装。
+* **対応**:
+  * 管理者権限（`manage_options`）を持つユーザーが管理バーのバッジにホバーした際、開発者向け情報（`WP_ENVIRONMENT_TYPE`・検索エンジン設定・`WP_DEBUG` 状態・WordPress/PHPバージョン・有効テーマ）とクイックリンク（Plugin Settings / Site Health）をドロップダウン表示する機能を追加。
+  * 本番環境での `WP_DEBUG` 有効化や、本番／非本番での検索エンジン設定の不整合を警告色でハイライト表示。
+  * 拡張用フィルター `is_this_prod_show_dev_info` / `is_this_prod_dev_info_items` を追加。
+  * 更新ファイル: `includes/class-admin-bar.php`, `assets/css/admin-bar.css`, `SPEC.md`, `CHANGELOG.md`
+
+### 11. デバッグ用の強制環境表示機能の追加
+* **指示**: デバッグ用に、強制的に特定の環境用のバッジを表示させる機能が欲しい。
+* **対応**:
+  * オプション画面下部の「Debug」セクションに **Force Environment**（`debug_force_environment`）セレクトボックスを追加し、`Auto-detect (Default)` / `Local` / `Development` / `Staging` / `Production` を選択可能に実装。
+  * 強制上書き中は管理バーのバッジ・ホバー情報・ログイン画面のバナーすべてに指定環境の設定が適用される。
+  * 戻し忘れ防止のため、強制上書き有効時は設定画面上部に警告バナーを表示し、タブには `Forced` バッジ、管理バーのホバー情報では `Environment: {env} (Forced)` を警告色で表示。
+  * 更新ファイル: `includes/class-environment.php`, `includes/class-settings.php`, `includes/class-admin-bar.php`, `assets/css/settings.css`, `SPEC.md`, `CHANGELOG.md`
+
+### 12. 管理バー表示対象のユーザー権限（ロール）設定の追加
+* **指示**: 表示対象のユーザー権限（ロール）を設定画面から選択可能にする（管理者のみ／編集者以上／すべてのログインユーザー等）。デフォルトは管理者のみ。
+* **対応**:
+  * オプション画面に「General」セクションを追加し、**Admin Bar Visibility**（`admin_bar_visibility`）セレクトボックスを実装（デフォルト: `administrator`）。
+  * 選択肢: 管理者のみ（`manage_options`）、編集者以上（`edit_others_posts`）、投稿者以上（`publish_posts`）、すべてのログインユーザー。
+  * `Admin_Bar::current_user_can_view()` を追加して権限判定を適用（ホバー時の技術情報ドロップダウンはセキュリティ上、引き続き管理者のみに制限）。
+  * 更新ファイル: `includes/class-settings.php`, `includes/class-admin-bar.php`, `assets/css/settings.css`, `SPEC.md`, `CHANGELOG.md`
+
+### 13. 設定画面でのリアルタイムプレビュー機能の追加
+* **指示**: 設定画面でのリアルタイムプレビューを実装。
+* **対応**:
+  * 各環境タブの上部に、管理バーバッジ（ダークバー風）とログイン画面バナー（ログイン画面風）のミニプレビューを2カラムで配置。
+  * テキスト入力（空欄時はデフォルトラベルへフォールバック）・表示 ON/OFF チェックボックス（OFF時は `Hidden` 表示）・背景色／文字色（カラーピッカー変更およびクリア／デフォルト戻し）をすべてリアルタイムにプレビューへ反映。
+  * 更新ファイル: `includes/class-settings.php`, `assets/css/settings.css`, `assets/js/settings.js`, `SPEC.md`, `CHANGELOG.md`
+
+### 14. 日本語対応（多言語化・翻訳ファイル同梱）
+* **指示**: 日本語対応。
+* **対応**:
+  * `IsThisProd\Plugin::load_textdomain()` を `init` フックで登録し、プラグイン同梱の翻訳ファイルを読み込むように実装（WordPress 6.7+ の翻訳読み込みタイミングにも準拠）。
+  * WP-CLI (`wp i18n make-pot` / `make-php`) と `msgfmt` を使用して、翻訳テンプレートおよび日本語翻訳ファイルを生成・同梱。
+  * 作成ファイル: `languages/is-this-prod.pot`, `languages/is-this-prod-ja.po`, `languages/is-this-prod-ja.mo`, `languages/is-this-prod-ja.l10n.php`
+  * 更新ファイル: `includes/class-plugin.php`, `SPEC.md`, `CHANGELOG.md`
+
+### 15. アンインストール処理（設定削除の選択機能）の追加
+* **指示**: アンインストール処理を追加。アンインストール時にプラグインの設定を削除するかどうか選択できるようにする。
+* **対応**:
+  * 設定画面の「General（一般設定）」セクションに **Uninstall**（`delete_data_on_uninstall`）チェックボックスを追加（デフォルト: OFF）。
+  * プラグイン直下に `uninstall.php` を作成し、チェックが入っている場合のみ `is_this_prod_settings` オプションを削除するよう実装（マルチサイト環境にも対応）。
+  * 追加文字列に合わせて翻訳ファイル（`.pot` / `.po` / `.mo` / `.l10n.php`）を再生成。
+  * 作成ファイル: `uninstall.php`
+  * 更新ファイル: `includes/class-settings.php`, `languages/*`, `SPEC.md`, `CHANGELOG.md`
+
+### 16. 各環境のベース URL 登録（エンコード保存）＆環境間クイックジャンプ機能の追加
+* **指示**: 各環境のベース URL を環境ごとに1つ登録できるようにする。デプロイ時の URL 書き換えの巻き添えを食わないようエンコードして保存し、環境間の移動ができるようにする。
+* **対応**:
+  * 各環境タブに **Base URL** 入力欄を追加し、DB には `bin2hex()` で16進エンコードした `base_url_encoded` として保存（平文ドメインを含まないため `search-replace` 等の置換に巻き込まれず、`base64` 難読化警告も回避）。
+  * 復号時は `hex2bin()` ＋ `esc_url_raw(..., ['http', 'https'])` で安全に検証。
+  * 管理バーのホバーメニューに、現在の環境以外で URL が登録されている環境への「`{環境}` で開く」リンク（カラードット付き・新タブ）を追加し、現在のパス・クエリ文字列を維持したまま環境間を移動可能に実装（サブディレクトリ構成にも対応）。
+  * 追加文字列に合わせて翻訳ファイル（`.pot` / `.po` / `.mo` / `.l10n.php`）を再生成。
+  * 更新ファイル: `includes/class-environment.php`, `includes/class-settings.php`, `includes/class-admin-bar.php`, `assets/css/admin-bar.css`, `languages/*`, `SPEC.md`, `CHANGELOG.md`
+
+---
+
+## 2026-12-02
+
+### 17. Plugin Check 指摘事項の修正
+* **指示**: Plugin Check で検出された ERROR / WARNING（5件）を修正。
+* **対応**:
+  * `SPEC.md` (`unexpected_markdown_file`): プラグインルートから `docs/SPEC.md` へ移動。
+  * `includes/class-plugin.php` (`load_plugin_textdomainFound`): WordPress 4.6 以降は自動読み込みされるため `load_plugin_textdomain()` の手動呼び出しを削除。
+  * `readme.txt` (`outdated_tested_upto_header` / `readme_restricted_contributors`): `Tested up to` を `7.1` に更新し、`Contributors` を `web83info` に変更（あわせて `is-this-prod.php` の `Author` も `web83info` に統一）。
+  * `uninstall.php` (`NonPrefixedVariableFound`): マルチサイト処理全体を `is_this_prod_uninstall()` 関数内に閉じ込め、グローバル変数（`$site_ids`, `$site_id`）を排除。
+  * 移動ファイル: `SPEC.md` → `docs/SPEC.md`
+  * 更新ファイル: `includes/class-plugin.php`, `readme.txt`, `is-this-prod.php`, `uninstall.php`, `docs/SPEC.md`, `CHANGELOG.md`
+
+### 18. WordPress Coding Standards (WPCS) チェック＆完全準拠修正
+* **指示**: WordPress のコーディング規約に違反していないかチェックし、指摘箇所を修正。
+* **対応**:
+  * `phpcs --standard=WordPress` を実行し、`includes/class-settings.php` で検出された 1 ERROR / 5 WARNINGS（代入演算子揃え、予約語 `$default` 引数名、`@param` スペース揃え）をすべて修正し、全 PHP ファイルで 0 ERROR / 0 WARNING を確認。
+  * 更新ファイル: `includes/class-settings.php`, `CHANGELOG.md`
+
+### 19. GitHub リポジトリ管理の初期セットアップ
+* **指示**: このプラグインを GitHub（`https://github.com/web83info/is-this-prod`）で管理する。
+* **対応**:
+  * `.gitignore` および GitHub 用 `README.md` を作成し、`is-this-prod.php` の `Plugin URI` を GitHub リポジトリ URL に更新。
+  * `git init -b main`、リモート `origin`（`https://github.com/web83info/is-this-prod.git`）の登録、および初回コミットを実施。
+  * 作成ファイル: `.gitignore`, `README.md`
+  * 更新ファイル: `is-this-prod.php`, `CHANGELOG.md`

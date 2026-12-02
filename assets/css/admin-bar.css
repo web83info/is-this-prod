@@ -1,0 +1,92 @@
+/* Is This Prod? - Admin Bar Styles */
+
+#wpadminbar .is-this-prod-node > .ab-item {
+	display: flex;
+	align-items: center;
+	padding-left: 8px;
+	padding-right: 8px;
+}
+
+#wpadminbar .is-this-prod-badge {
+	display: inline-block;
+	padding: 2px 8px;
+	border-radius: 3px;
+	font-size: 11px;
+	font-weight: 600;
+	line-height: 1.4;
+	letter-spacing: 0.03em;
+	color: #ffffff;
+	background-color: #646970;
+}
+
+#wpadminbar .is-this-prod-node .ab-sub-wrapper {
+	min-width: 240px;
+}
+
+#wpadminbar .is-this-prod-info-item > .ab-item {
+	cursor: default;
+	height: auto;
+	line-height: 1.5;
+	padding-top: 4px;
+	padding-bottom: 4px;
+}
+
+#wpadminbar .is-this-prod-info-item > .ab-item:hover {
+	color: #f0f0f1;
+}
+
+#wpadminbar .is-this-prod-info-row {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+	font-size: 12px;
+}
+
+#wpadminbar .is-this-prod-info-label {
+	color: #a7aaad;
+	white-space: nowrap;
+}
+
+#wpadminbar .is-this-prod-info-value {
+	color: #f0f0f1;
+	font-weight: 600;
+	text-align: right;
+	max-width: 180px;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+#wpadminbar .is-this-prod-info-value--ok {
+	color: #68de7c;
+}
+
+#wpadminbar .is-this-prod-info-value--warn {
+	color: #ff8085;
+}
+
+#wpadminbar .is-this-prod-info-value--info {
+	color: #72aee6;
+}
+
+#wpadminbar .is-this-prod-switch-link--first,
+#wpadminbar .is-this-prod-quick-link--first {
+	margin-top: 4px;
+	padding-top: 4px;
+	border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+#wpadminbar .is-this-prod-switch-row {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+}
+
+#wpadminbar .is-this-prod-switch-dot {
+	display: inline-block;
+	width: 8px;
+	height: 8px;
+	border-radius: 50%;
+	flex-shrink: 0;
+}
