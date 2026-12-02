@@ -10,7 +10,7 @@
 | プラグイン名 | Is This Prod? |
 | スラッグ / テキストドメイン | `is-this-prod` |
 | 名前空間 | `IsThisProd` |
-| バージョン | `0.1.0` |
+| バージョン | `0.2.0` |
 | 動作要件（WordPress） | 5.5 以上 |
 | 動作要件（PHP） | 7.4 以上 |
 | ライセンス | GPL-2.0-or-later |
@@ -86,6 +86,10 @@ WordPress 標準関数 `wp_get_environment_type()`（`wp-config.php` の `WP_ENV
 * **デバッグ設定**:
   * **Force Environment**（`debug_force_environment`）— デバッグ・プレビュー用に `WP_ENVIRONMENT_TYPE` を一時的に上書きして特定の環境のバッジ・ログイン画面バナーを強制表示する（デフォルト: `Auto-detect`）
   * 強制上書きが有効な間は、設定画面上部に警告バナーを表示し、管理バーのホバー情報でも `Environment: {env} (Forced)` を警告色で表示
+* **インポート / エクスポート（Import / Export）**:
+  * JSON 形式でのファイルダウンロード／クリップボードコピー＆ペーストの両方に対応
+  * エクスポート JSON にはメタ情報（`plugin`, `version`, `exported_at`）を付与し、安全のため `debug_force_environment` は除外、`base_url` は平文で出力（インポート時に自動で16進エンコードして保存）
+  * インポート時はファイルアップロードまたはテキスト貼り付けを受け付け、権限（`manage_options`）・Nonce・ファイルサイズ（最大 100 KB）・JSON スキーマ・`Settings::sanitize_settings()` による検証後に反映
 * **プラグイン一覧リンク**: プラグイン一覧画面に「Settings」リンクを追加
 
 ---
@@ -104,6 +108,7 @@ is-this-prod/
 │   ├── class-plugin.php          # IsThisProd\Plugin（シングルトン・全体初期化）
 │   ├── class-environment.php     # IsThisProd\Environment（環境判定・表示設定）
 │   ├── class-settings.php        # IsThisProd\Settings（設定画面・オプション管理）
+│   ├── class-import-export.php   # IsThisProd\Import_Export（設定のJSONインポート・エクスポート）
 │   ├── class-admin-bar.php       # IsThisProd\Admin_Bar（管理バー表示）
 │   └── class-login-screen.php    # IsThisProd\Login_Screen（ログイン画面表示）
 └── assets/
