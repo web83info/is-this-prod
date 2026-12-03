@@ -235,3 +235,10 @@
   * `IsThisProd\Environment::get_defaults()` の `production` 環境の初期値について、`show_admin_bar` および `show_login` を `false` に変更（設定画面の Production タブでいつでも有効化可能）。
   * `docs/SPEC.md` および `readme.txt` の仕様・FAQ 記述を更新。
   * 更新ファイル: `includes/class-environment.php`, `docs/SPEC.md`, `readme.txt`, `CHANGELOG.md`
+
+### 31. v1.0.2 リリース（`release/v1.0.2`）
+* **指示**: 本番環境のデフォルト非表示変更を `v1.0.2` としてリリース。
+* **対応**:
+  * バージョンを `1.0.2` へ更新し、翻訳ファイル再生成・WPCS／PHP 構文チェックを実施。
+  * `main` と `develop` へ `--no-ff` マージし、注釈付きタグ `v1.0.2` を作成して GitHub へプッシュ。
+  * 更新ファイル: `is-this-prod.php`, `readme.txt`, `docs/SPEC.md`, `languages/*`, `CHANGELOG.md`
