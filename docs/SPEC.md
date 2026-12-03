@@ -10,7 +10,7 @@
 | プラグイン名 | Is This Prod? |
 | スラッグ / テキストドメイン | `is-this-prod` |
 | 名前空間 | `IsThisProd` |
-| バージョン | `1.0.1` |
+| バージョン | `1.0.2` |
 | 動作要件（WordPress） | 5.5 以上 |
 | 動作要件（PHP） | 7.4 以上 |
 | ライセンス | GPL-2.0-or-later |
@@ -68,9 +68,9 @@ WordPress 標準関数 `wp_get_environment_type()`（`wp-config.php` の `WP_ENV
   * 各タブ内に「管理バー」「ログイン画面」のリアルタイム・ライブプレビューを配置（テキスト入力・表示 ON/OFF・背景色・文字色の変更を即座に反映。管理バープレビューの背景色・文字色はログイン中ユーザーの管理画面配色に自動連動）
   * 保存後のリロード時は `sessionStorage` を用いて直前に編集していたタブを復元
 * **設定項目**（環境 `local` / `development` / `staging` / `production` ごとに設定可能）:
-  * **管理バーに表示**（`show_admin_bar`）— 管理バーへのバッジ表示 ON/OFF（デフォルト: ON）
+  * **管理バーに表示**（`show_admin_bar`）— 管理バーへのバッジ表示 ON/OFF（デフォルト: `production` は OFF、それ以外は ON）
   * **管理バー表示テキスト**（`admin_bar_label`）— ログイン画面とは独立して編集可能（空欄時はデフォルトラベル）
-  * **ログイン画面に表示**（`show_login`）— ログイン画面へのバナー表示 ON/OFF（デフォルト: ON）
+  * **ログイン画面に表示**（`show_login`）— ログイン画面へのバナー表示 ON/OFF（デフォルト: `production` は OFF、それ以外は ON）
   * **ログイン画面表示テキスト**（`login_label`）— 管理バーとは独立して編集可能（空欄時はデフォルトラベル）
   * **背景色**（`bg_color`）— 管理バー・ログイン画面で共通（WordPress 標準 `wp-color-picker` 対応）
   * **文字色**（`text_color`）— 管理バー・ログイン画面で共通（WordPress 標準 `wp-color-picker` 対応）

@@ -4,7 +4,7 @@ Tags: environment, staging, production, admin bar, login
 Requires at least: 5.5
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.1
+Stable tag: 1.0.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -20,7 +20,7 @@ By displaying a customizable, color-coded badge in the WordPress admin bar and a
 
 * **Standard Environment Detection**: Uses WordPress's built-in `wp_get_environment_type()` (`WP_ENVIRONMENT_TYPE` constant) to detect **Local**, **Development**, **Staging**, and **Production**.
 * **Independent Labels & Shared Colors**: Customize the text for the admin bar and the login screen independently for each environment, while sharing background and text colors via the native WordPress color picker.
-* **Per-Environment Visibility**: Turn the admin bar badge or login screen banner on or off individually for each environment (for example, hide the badge on Production while keeping it on Staging and Local).
+* **Per-Environment Visibility**: Turn the admin bar badge or login screen banner on or off individually for each environment. For client-facing sites, both are hidden by default on Production and can be enabled anytime in the settings.
 * **Role-Based Admin Bar Visibility**: Choose which roles can see the admin bar badge — Administrators only (default), Editors and above, Authors and above, or All logged-in users.
 * **Hover Developer Info (Administrators Only)**: Hover over the admin bar badge to view `WP_ENVIRONMENT_TYPE`, Search Engine visibility (`blog_public`), `WP_DEBUG` / `WP_DEBUG_LOG` status, WordPress version, PHP version, active theme (with parent theme), and quick links to Plugin Settings and Site Health. Potential misconfigurations (such as `WP_DEBUG` enabled on Production or search engines discouraged on Production) are highlighted in a warning color.
 * **Quick Environment Switcher**: Register a Base URL per environment to jump to the same page path and query string in another environment in a new tab. Base URLs are stored hex-encoded so deployment search-and-replace tools will not overwrite them.
@@ -58,7 +58,7 @@ It uses WordPress's standard `wp_get_environment_type()` function, which reads t
 
 = Can I hide the badge on Production or show it only to administrators? =
 
-Yes. Each environment tab has independent checkboxes for **Show in Admin Bar** and **Show on Login Screen**. Under **General**, you can also choose which user roles see the admin bar badge (defaults to Administrators only). Technical details in the hover dropdown are always restricted to administrators by default.
+Yes. On Production, both the admin bar badge and login screen banner are hidden by default so clients logging into live sites are not shown environment notices (you can enable them anytime under the Production tab). Each environment tab has independent checkboxes for **Show in Admin Bar** and **Show on Login Screen**. Under **General**, you can also choose which user roles see the admin bar badge (defaults to Administrators only). Technical details in the hover dropdown are always restricted to administrators by default.
 
 = Why are Base URLs stored encoded? =
 
@@ -84,6 +84,9 @@ By default, your settings are preserved in case you reinstall the plugin. If you
 4. General visibility, debug override, and JSON import/export settings.
 
 == Changelog ==
+
+= 1.0.2 =
+* Changed the default visibility on Production so the admin bar badge and login screen banner are hidden by default (can still be enabled anytime in the settings).
 
 = 1.0.1 =
 * Synced the admin bar live preview background and text colors on the settings page with the current user's WordPress admin color scheme.
