@@ -3,7 +3,7 @@
  * Plugin Name:       Is This Prod?
  * Plugin URI:        https://github.com/web83info/is-this-prod
  * Description:       Displays the current WordPress environment (Local, Development, Staging, Production) on the login screen and in the admin bar.
- * Version:           1.0.1
+ * Version:           1.0.2
  * Requires at least: 5.5
  * Requires PHP:      7.4
  * Author:            web83info
@@ -19,7 +19,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'IS_THIS_PROD_VERSION', '1.0.1' );
+define( 'IS_THIS_PROD_VERSION', '1.0.2' );
 define( 'IS_THIS_PROD_FILE', __FILE__ );
 define( 'IS_THIS_PROD_DIR', plugin_dir_path( __FILE__ ) );
 define( 'IS_THIS_PROD_URL', plugin_dir_url( __FILE__ ) );
