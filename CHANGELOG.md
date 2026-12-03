@@ -224,3 +224,14 @@
   * バージョンを `1.0.1` へ更新し、翻訳ファイル再生成・WPCS／PHP 構文チェックを実施。
   * `main` と `develop` へ `--no-ff` マージし、注釈付きタグ `v1.0.1` を作成して GitHub へプッシュ。
   * 更新ファイル: `is-this-prod.php`, `readme.txt`, `docs/SPEC.md`, `languages/*`, `CHANGELOG.md`
+
+---
+
+## 2026-12-03
+
+### 30. 本番環境の管理バーバッジ・ログイン画面バナーをデフォルト非表示に変更（`feature/hide-production-by-default`）
+* **指示**: クライアントワークでクライアントが本番環境にログインする際、本番環境であることを表示する必要がないため、本番環境ではログイン画面のメッセージと管理バーのバッジを標準で非表示とする。
+* **対応**:
+  * `IsThisProd\Environment::get_defaults()` の `production` 環境の初期値について、`show_admin_bar` および `show_login` を `false` に変更（設定画面の Production タブでいつでも有効化可能）。
+  * `docs/SPEC.md` および `readme.txt` の仕様・FAQ 記述を更新。
+  * 更新ファイル: `includes/class-environment.php`, `docs/SPEC.md`, `readme.txt`, `CHANGELOG.md`
