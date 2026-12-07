@@ -4,7 +4,7 @@ Tags: environment, staging, production, admin bar, login
 Requires at least: 5.5
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.2
+Stable tag: 1.0.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -84,6 +84,9 @@ By default, your settings are preserved in case you reinstall the plugin. If you
 4. General visibility, debug override, and JSON import/export settings.
 
 == Changelog ==
+
+= 1.0.3 =
+* Removed bundled translation files so translations can be managed and distributed automatically via translate.wordpress.org.
 
 = 1.0.2 =
 * Changed the default visibility on Production so the admin bar badge and login screen banner are hidden by default (can still be enabled anytime in the settings).

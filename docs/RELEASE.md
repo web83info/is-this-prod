@@ -17,7 +17,7 @@ git checkout -b release/vX.Y.Z
 
 ---
 
-## 2. バージョン番号・ドキュメント・翻訳を更新
+## 2. バージョン番号・ドキュメントを更新
 
 以下のファイルのバージョンを `X.Y.Z` に更新します。
 
@@ -25,15 +25,8 @@ git checkout -b release/vX.Y.Z
 * `readme.txt` — `Stable tag:`、`== Changelog ==`
 * `docs/SPEC.md` — 概要テーブルのバージョン
 * `CHANGELOG.md` — リリース記録を追記
-* `languages/is-this-prod-ja.po` — `Project-Id-Version`（新規の翻訳文字列があれば追記）
 
-翻訳テンプレートおよびバイナリを再生成します。
-
-```bash
-wp i18n make-pot . languages/is-this-prod.pot --skip-js
-msgfmt -o languages/is-this-prod-ja.mo languages/is-this-prod-ja.po
-wp i18n make-php languages
-```
+※ 翻訳ファイルは WordPress.org（`translate.wordpress.org`）で管理・自動配信されるため、プラグインパッケージ内には同梱しません。
 
 ---
 
@@ -41,7 +34,7 @@ wp i18n make-php languages
 
 ```bash
 # WordPress Coding Standards (WPCS) チェック（0 ERROR / 0 WARNING を確認）
-phpcs --standard=WordPress '--ignore=*/languages/*' --extensions=php -s .
+phpcs --standard=WordPress --extensions=php -s .
 
 # PHP 構文チェック
 for f in *.php includes/*.php; do php -l "$f" || exit 1; done
