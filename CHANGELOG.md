@@ -242,3 +242,18 @@
   * バージョンを `1.0.2` へ更新し、翻訳ファイル再生成・WPCS／PHP 構文チェックを実施。
   * `main` と `develop` へ `--no-ff` マージし、注釈付きタグ `v1.0.2` を作成して GitHub へプッシュ。
   * 更新ファイル: `is-this-prod.php`, `readme.txt`, `docs/SPEC.md`, `languages/*`, `CHANGELOG.md`
+
+---
+
+## 2026-12-07
+
+### 32. WordPress.org レビュー指摘対応（同梱翻訳ファイル削除）＆ v1.0.3 リリース（`release/v1.0.3`）
+* **指示**: WordPress プラグインレビューチームの指摘（Translation files included）を受け、翻訳ファイルを削除して `v1.0.3` としてリリース。
+* **対応**:
+  * 公開後の `translate.wordpress.org` へのインポート用に `is-this-prod-ja.po` を `docs/translations/` へ退避（ZIP 除外対象）し、`languages/` ディレクトリを削除。
+  * `is-this-prod.php` の `Domain Path` ヘッダーを削除し、バージョンを `1.0.3` へ更新。
+  * `readme.txt`, `docs/SPEC.md`, `docs/RELEASE.md`, `CHANGELOG.md` を更新し、WPCS／PHP 構文チェックを通過。
+  * `main` と `develop` へ `--no-ff` マージし、注釈付きタグ `v1.0.3` を作成して GitHub へプッシュ。
+  * 移動ファイル: `languages/is-this-prod-ja.po` → `docs/translations/is-this-prod-ja.po`
+  * 削除ファイル: `languages/is-this-prod.pot`, `languages/is-this-prod-ja.mo`, `languages/is-this-prod-ja.l10n.php`
+  * 更新ファイル: `is-this-prod.php`, `readme.txt`, `docs/SPEC.md`, `docs/RELEASE.md`, `CHANGELOG.md`

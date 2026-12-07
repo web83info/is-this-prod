@@ -10,7 +10,7 @@
 | プラグイン名 | Is This Prod? |
 | スラッグ / テキストドメイン | `is-this-prod` |
 | 名前空間 | `IsThisProd` |
-| バージョン | `1.0.2` |
+| バージョン | `1.0.3` |
 | 動作要件（WordPress） | 5.5 以上 |
 | 動作要件（PHP） | 7.4 以上 |
 | ライセンス | GPL-2.0-or-later |
@@ -103,7 +103,10 @@ is-this-prod/
 ├── readme.txt                    # WordPress.org 公式ディレクトリ用 readme
 ├── CHANGELOG.md                  # 更新履歴（指示・対応ログ）
 ├── docs/
-│   └── SPEC.md                   # 日本語仕様書（本ファイル）
+│   ├── SPEC.md                   # 日本語仕様書（本ファイル）
+│   ├── RELEASE.md                # リリース手順書
+│   └── translations/
+│       └── is-this-prod-ja.po    # translate.wordpress.org インポート用日本語訳（ZIP対象外）
 ├── includes/
 │   ├── class-plugin.php          # IsThisProd\Plugin（シングルトン・全体初期化）
 │   ├── class-environment.php     # IsThisProd\Environment（環境判定・表示設定）
@@ -118,11 +121,6 @@ is-this-prod/
     │   └── settings.css          # 設定画面用スタイル（タブUI等）
     └── js/
         └── settings.js           # 設定画面用JS（タブ切り替え・カラーピッカー・ライブプレビュー）
-└── languages/
-    ├── is-this-prod.pot          # 翻訳テンプレート
-    ├── is-this-prod-ja.po        # 日本語翻訳ファイル（ソース）
-    ├── is-this-prod-ja.mo        # 日本語翻訳バイナリ
-    └── is-this-prod-ja.l10n.php  # WordPress 6.5+ 高速翻訳ファイル
 ```
 
 ### 各クラスの責務
