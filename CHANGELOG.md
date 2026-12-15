@@ -287,3 +287,15 @@
   * `docs/SPEC.md`, `CHANGELOG.md` を更新して `develop` ブランチへコミット・プッシュ。
   * 移動ファイル: `docs/wp-org-assets/*` → `.wordpress-org/*`
   * 更新ファイル: `.github/workflows/release.yml`, `docs/SPEC.md`, `CHANGELOG.md`
+
+---
+
+## 2026-12-16
+
+### 36. WordPress.org 掲載用スクリーンショット（英語・日本語 計 8 枚）の撮影＆公開
+* **指示**: WordPress.org のサンドボックス環境（WordPress Playground）で英語・日本語それぞれのスクリーンショットを撮影し、GitHub と WordPress.org SVN へ反映。
+* **対応**:
+  * WordPress Playground（シームレスモード・1280×800 px）で英語版 4 枚（`screenshot-1.png`〜`4.png`）および日本語版 4 枚（`screenshot-1-ja.png`〜`4-ja.png`）を撮影。
+  * `.wordpress-org/` へ保存して GitHub（`develop`）へコミット・プッシュ、あわせて `/Users/web83info/SVN/is-this-prod/assets/` へ配置して WordPress.org SVN へコミット。
+  * 作成ファイル: `.wordpress-org/screenshot-1.png`〜`4.png`, `.wordpress-org/screenshot-1-ja.png`〜`4-ja.png`
+  * 更新ファイル: `CHANGELOG.md`
