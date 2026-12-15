@@ -257,3 +257,16 @@
   * 移動ファイル: `languages/is-this-prod-ja.po` → `docs/translations/is-this-prod-ja.po`
   * 削除ファイル: `languages/is-this-prod.pot`, `languages/is-this-prod-ja.mo`, `languages/is-this-prod-ja.l10n.php`
   * 更新ファイル: `is-this-prod.php`, `readme.txt`, `docs/SPEC.md`, `docs/RELEASE.md`, `CHANGELOG.md`
+
+---
+
+## 2026-12-15
+
+### 33. 日本語翻訳ファイル（`is-this-prod-ja.po`）の WordPress 日本語翻訳スタイルガイド準拠修正
+* **指示**: `docs/translations/is-this-prod-ja.po` が WordPress 日本語翻訳ハンドブックのルールに沿っているか検証し、指摘箇所を修正。
+* **対応**:
+  * 全角丸括弧 `（）` を半角 `( )` ＋ 外側スペースに統一（9 箇所）、末尾句点の補完（1 箇所）。
+  * 全角感嘆符・疑問符（`！` / `？`）を半角 `!` / `?` ＋ 直前スペースに修正（2 箇所）。
+  * 全角 `＆` を半角 `&` に修正（1 箇所）。
+  * 用語集に合わせて「ユーザー権限」を「権限グループ」に修正（1 箇所）、`Project-Id-Version` を `1.0.3` に更新。
+  * 更新ファイル: `docs/translations/is-this-prod-ja.po`, `CHANGELOG.md`

@@ -2,10 +2,10 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Is This Prod? 1.0.2\n"
+"Project-Id-Version: Is This Prod? 1.0.3\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/is-this-prod\n"
 "POT-Creation-Date: 2026-12-01T14:32:08+00:00\n"
-"PO-Revision-Date: 2026-12-02 11:20+0900\n"
+"PO-Revision-Date: 2026-12-15 10:17+0900\n"
 "Last-Translator: \n"
 "Language-Team: Japanese\n"
 "Language: ja\n"
@@ -30,7 +30,7 @@ msgstr "https://github.com/web83info/is-this-prod"
 #. Description of the plugin
 #: is-this-prod.php
 msgid "Displays the current WordPress environment (Local, Development, Staging, Production) on the login screen and in the admin bar."
-msgstr "現在の WordPress 稼働環境（ローカル・開発・検証・本番）をログイン画面と管理バーに表示します。"
+msgstr "現在の WordPress 稼働環境 (ローカル、開発、検証、本番) をログイン画面と管理バーに表示します。"
 
 #. Author of the plugin
 #: is-this-prod.php
@@ -47,7 +47,7 @@ msgstr "現在の環境: %s"
 #: includes/class-admin-bar.php:161
 #, php-format
 msgid "%s (Forced)"
-msgstr "%s（強制表示）"
+msgstr "%s (強制表示)"
 
 #: includes/class-admin-bar.php:168
 msgid "Indexed"
@@ -67,7 +67,7 @@ msgstr "OFF"
 
 #: includes/class-admin-bar.php:177
 msgid "ON (Log)"
-msgstr "ON（ログ出力）"
+msgstr "ON (ログ出力)"
 
 #: includes/class-admin-bar.php:195
 msgid "Environment"
@@ -181,15 +181,15 @@ msgstr "環境の強制表示"
 
 #: includes/class-settings.php:542
 msgid "Choose which user roles can see the environment badge in the admin bar. Technical details shown on hover remain restricted to administrators."
-msgstr "管理バーに環境バッジを表示するユーザー権限を選択します。ホバー時に表示される技術情報は、引き続き管理者のみに制限されます。"
+msgstr "管理バーに環境バッジを表示する権限グループを選択します。ホバー時に表示される技術情報は、引き続き管理者のみに制限されます。"
 
 #: includes/class-settings.php:562
 msgid "Auto-detect (Default)"
-msgstr "自動判定（デフォルト）"
+msgstr "自動判定 (デフォルト)"
 
 #: includes/class-settings.php:579
 msgid "Temporarily override WP_ENVIRONMENT_TYPE to preview the admin bar badge and login banner for another environment. Remember to reset to Auto-detect when finished."
-msgstr "WP_ENVIRONMENT_TYPE を一時的に上書きし、別環境の管理バーバッジやログイン画面バナーをプレビューします。確認後は「自動判定（デフォルト）」に戻してください。"
+msgstr "WP_ENVIRONMENT_TYPE を一時的に上書きし、別環境の管理バーバッジやログイン画面バナーをプレビューします。確認後は「自動判定 (デフォルト)」に戻してください。"
 
 #: includes/class-settings.php:602
 msgid "Admin Bar Preview"
@@ -208,13 +208,13 @@ msgstr "ログイン画面プレビュー"
 #: includes/class-settings.php:661
 #, php-format
 msgid "Debug override is active: displaying as %1$s (%2$s). Actual detected environment: %3$s."
-msgstr "デバッグ用の強制表示が有効です: %1$s（%2$s）として表示中。実際の検出環境: %3$s"
+msgstr "デバッグ用の強制表示が有効です: %1$s (%2$s) として表示中。実際の検出環境: %3$s。"
 
 #. translators: 1: Current environment label, 2: Current environment type slug.
 #: includes/class-settings.php:680
 #, php-format
 msgid "Current active environment: %1$s (%2$s)"
-msgstr "現在の適用環境: %1$s（%2$s）"
+msgstr "現在の適用環境: %1$s (%2$s)"
 
 #: includes/class-settings.php:692
 msgid "Customize the text for the admin bar and login screen independently. Background and text colors are shared between both. Leave text fields blank to use the default label."
@@ -264,7 +264,7 @@ msgstr "設定をインポートする権限がありません。"
 
 #: includes/class-import-export.php
 msgid "Import failed: JSON data exceeds the maximum allowed size (100 KB)."
-msgstr "インポートに失敗しました: JSON データが上限サイズ（100 KB）を超えています。"
+msgstr "インポートに失敗しました: JSON データが上限サイズ (100 KB) を超えています。"
 
 #: includes/class-import-export.php
 msgid "Import failed: invalid JSON format."
@@ -288,7 +288,7 @@ msgstr "インポートに失敗しました: .json ファイルをアップロ�
 
 #: includes/class-import-export.php
 msgid "Import failed: file is empty or exceeds the maximum allowed size (100 KB)."
-msgstr "インポートに失敗しました: ファイルが空か、上限サイズ（100 KB）を超えています。"
+msgstr "インポートに失敗しました: ファイルが空か、上限サイズ (100 KB) を超えています。"
 
 #: includes/class-import-export.php
 msgid "Import failed: uploaded file could not be verified."
@@ -312,7 +312,7 @@ msgstr "インポート / エクスポート"
 
 #: includes/class-import-export.php
 msgid "Transfer your plugin settings to another environment by downloading a JSON file or copying and pasting the JSON text. Debug override is excluded for safety."
-msgstr "JSON ファイルのダウンロード、または JSON テキストのコピー＆ペーストによって、プラグイン設定を別環境へ移行できます。安全のため、デバッグ用の強制表示設定はエクスポート対象から除外されます。"
+msgstr "JSON ファイルのダウンロード、または JSON テキストのコピー & ペーストによって、プラグイン設定を別環境へ移行できます。安全のため、デバッグ用の強制表示設定はエクスポート対象から除外されます。"
 
 #: includes/class-import-export.php
 msgid "Export Settings"
@@ -348,7 +348,7 @@ msgstr "インポートを実行すると現在のプラグイン設定が上書
 
 #: includes/class-settings.php
 msgid "Copied!"
-msgstr "コピーしました！"
+msgstr "コピーしました !"
 
 #: includes/class-settings.php
 msgid "Failed to copy. Please copy manually."
@@ -356,4 +356,4 @@ msgstr "コピーに失敗しました。手動でコピーしてください。
 
 #: includes/class-settings.php
 msgid "Importing will overwrite your current plugin settings. Continue?"
-msgstr "インポートすると現在のプラグイン設定が上書きされます。続行しますか？"
+msgstr "インポートすると現在のプラグイン設定が上書きされます。続行しますか ?"
