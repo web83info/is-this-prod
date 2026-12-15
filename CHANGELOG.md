@@ -270,3 +270,11 @@
   * 全角 `＆` を半角 `&` に修正（1 箇所）。
   * 用語集に合わせて「ユーザー権限」を「権限グループ」に修正（1 箇所）、`Project-Id-Version` を `1.0.3` に更新。
   * 更新ファイル: `docs/translations/is-this-prod-ja.po`, `CHANGELOG.md`
+
+### 34. WordPress.org 掲載用アイコン・バナー画像の作成＆GitHub 保存
+* **指示**: クールな青系ベース（プラグイン名文字なし）でアイコン・バナーを作成し、SVN 用に配置するとともに GitHub にも保存。
+* **対応**:
+  * WordPress.org 公式規格の 4 画像（`icon-256x256.png`, `icon-128x128.png`, `banner-1544x500.png`, `banner-772x250.png`）を作成し、`/Users/web83info/SVN/is-this-prod/assets/` へ出力。
+  * 同じ 4 ファイルを `docs/wp-org-assets/`（リリース ZIP 除外対象）にも保存し、`develop` ブランチへコミット・プッシュ。
+  * 作成ファイル: `docs/wp-org-assets/icon-256x256.png`, `docs/wp-org-assets/icon-128x128.png`, `docs/wp-org-assets/banner-1544x500.png`, `docs/wp-org-assets/banner-772x250.png`
+  * 更新ファイル: `docs/SPEC.md`, `CHANGELOG.md`
