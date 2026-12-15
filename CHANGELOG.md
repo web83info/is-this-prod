@@ -278,3 +278,12 @@
   * 同じ 4 ファイルを `docs/wp-org-assets/`（リリース ZIP 除外対象）にも保存し、`develop` ブランチへコミット・プッシュ。
   * 作成ファイル: `docs/wp-org-assets/icon-256x256.png`, `docs/wp-org-assets/icon-128x128.png`, `docs/wp-org-assets/banner-1544x500.png`, `docs/wp-org-assets/banner-772x250.png`
   * 更新ファイル: `docs/SPEC.md`, `CHANGELOG.md`
+
+### 35. WordPress.org アセット保存先を `.wordpress-org/` へ移動
+* **指示**: WordPress.org 用のアイコン・バナー画像の保存先を `.wordpress-org/` に変更。
+* **対応**:
+  * `docs/wp-org-assets/` を `.wordpress-org/` へ移動。
+  * `.github/workflows/release.yml` の `rsync --exclude` に `.wordpress-org` を追加し、配布用 `is-this-prod.zip` から除外されるよう設定。
+  * `docs/SPEC.md`, `CHANGELOG.md` を更新して `develop` ブランチへコミット・プッシュ。
+  * 移動ファイル: `docs/wp-org-assets/*` → `.wordpress-org/*`
+  * 更新ファイル: `.github/workflows/release.yml`, `docs/SPEC.md`, `CHANGELOG.md`

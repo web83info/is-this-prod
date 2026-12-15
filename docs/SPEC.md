@@ -102,12 +102,12 @@ is-this-prod/
 ├── uninstall.php                 # アンインストール処理（設定削除オプトイン・マルチサイト対応）
 ├── readme.txt                    # WordPress.org 公式ディレクトリ用 readme
 ├── CHANGELOG.md                  # 更新履歴（指示・対応ログ）
+├── .wordpress-org/               # WordPress.org 掲載用アイコン・バナー画像（ZIP対象外）
 ├── docs/
 │   ├── SPEC.md                   # 日本語仕様書（本ファイル）
 │   ├── RELEASE.md                # リリース手順書
-│   ├── translations/
-│   │   └── is-this-prod-ja.po    # translate.wordpress.org インポート用日本語訳（ZIP対象外）
-│   └── wp-org-assets/            # WordPress.org 掲載用アイコン・バナー画像（ZIP対象外）
+│   └── translations/
+│       └── is-this-prod-ja.po    # translate.wordpress.org インポート用日本語訳（ZIP対象外）
 ├── includes/
 │   ├── class-plugin.php          # IsThisProd\Plugin（シングルトン・全体初期化）
 │   ├── class-environment.php     # IsThisProd\Environment（環境判定・表示設定）
