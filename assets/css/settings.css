@@ -22,18 +22,19 @@
 
 .is-this-prod-tab-current {
 	display: inline-block;
-	padding: 1px 6px;
+	padding: 1px 7px;
 	border-radius: 9999px;
 	font-size: 11px;
-	font-weight: 500;
+	font-weight: 600;
 	line-height: 1.4;
-	background-color: #dcdcde;
-	color: #1d2327;
+	background-color: #50575e;
+	color: #ffffff;
 }
 
 .nav-tab-active .is-this-prod-tab-current {
-	background-color: #2271b1;
+	background-color: #1d2327;
 	color: #ffffff;
+	box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.35);
 }
 
 .is-this-prod-tab-panel {

@@ -879,6 +879,13 @@ class Settings {
 					</table>
 				</div>
 
+				<?php
+				/**
+				 * Fires inside the main settings form immediately before the submit button.
+				 */
+				do_action( 'is_this_prod_before_submit_button' );
+				?>
+
 				<?php submit_button(); ?>
 			</form>
 
@@ -886,6 +893,11 @@ class Settings {
 			if ( null !== $this->import_export ) {
 				$this->import_export->render_box();
 			}
+
+			/**
+			 * Fires after the default settings boxes on the Is This Prod? settings page.
+			 */
+			do_action( 'is_this_prod_after_settings_page' );
 			?>
 		</div>
 		<?php

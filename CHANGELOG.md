@@ -257,3 +257,63 @@
   * 移動ファイル: `languages/is-this-prod-ja.po` → `docs/translations/is-this-prod-ja.po`
   * 削除ファイル: `languages/is-this-prod.pot`, `languages/is-this-prod-ja.mo`, `languages/is-this-prod-ja.l10n.php`
   * 更新ファイル: `is-this-prod.php`, `readme.txt`, `docs/SPEC.md`, `docs/RELEASE.md`, `CHANGELOG.md`
+
+---
+
+## 2026-12-15
+
+### 33. 日本語翻訳ファイル（`is-this-prod-ja.po`）の WordPress 日本語翻訳スタイルガイド準拠修正
+* **指示**: `docs/translations/is-this-prod-ja.po` が WordPress 日本語翻訳ハンドブックのルールに沿っているか検証し、指摘箇所を修正。
+* **対応**:
+  * 全角丸括弧 `（）` を半角 `( )` ＋ 外側スペースに統一（9 箇所）、末尾句点の補完（1 箇所）。
+  * 全角感嘆符・疑問符（`！` / `？`）を半角 `!` / `?` ＋ 直前スペースに修正（2 箇所）。
+  * 全角 `＆` を半角 `&` に修正（1 箇所）。
+  * 用語集に合わせて「ユーザー権限」を「権限グループ」に修正（1 箇所）、`Project-Id-Version` を `1.0.3` に更新。
+  * 更新ファイル: `docs/translations/is-this-prod-ja.po`, `CHANGELOG.md`
+
+### 34. WordPress.org 掲載用アイコン・バナー画像の作成＆GitHub 保存
+* **指示**: クールな青系ベース（プラグイン名文字なし）でアイコン・バナーを作成し、SVN 用に配置するとともに GitHub にも保存。
+* **対応**:
+  * WordPress.org 公式規格の 4 画像（`icon-256x256.png`, `icon-128x128.png`, `banner-1544x500.png`, `banner-772x250.png`）を作成し、`/Users/web83info/SVN/is-this-prod/assets/` へ出力。
+  * 同じ 4 ファイルを `docs/wp-org-assets/`（リリース ZIP 除外対象）にも保存し、`develop` ブランチへコミット・プッシュ。
+  * 作成ファイル: `docs/wp-org-assets/icon-256x256.png`, `docs/wp-org-assets/icon-128x128.png`, `docs/wp-org-assets/banner-1544x500.png`, `docs/wp-org-assets/banner-772x250.png`
+  * 更新ファイル: `docs/SPEC.md`, `CHANGELOG.md`
+
+### 35. WordPress.org アセット保存先を `.wordpress-org/` へ移動
+* **指示**: WordPress.org 用のアイコン・バナー画像の保存先を `.wordpress-org/` に変更。
+* **対応**:
+  * `docs/wp-org-assets/` を `.wordpress-org/` へ移動。
+  * `.github/workflows/release.yml` の `rsync --exclude` に `.wordpress-org` を追加し、配布用 `is-this-prod.zip` から除外されるよう設定。
+  * `docs/SPEC.md`, `CHANGELOG.md` を更新して `develop` ブランチへコミット・プッシュ。
+  * 移動ファイル: `docs/wp-org-assets/*` → `.wordpress-org/*`
+  * 更新ファイル: `.github/workflows/release.yml`, `docs/SPEC.md`, `CHANGELOG.md`
+
+---
+
+## 2026-12-16
+
+### 36. WordPress.org 掲載用スクリーンショット（英語・日本語 計 8 枚）の撮影＆公開
+* **指示**: WordPress.org のサンドボックス環境（WordPress Playground）で英語・日本語それぞれのスクリーンショットを撮影し、GitHub と WordPress.org SVN へ反映。
+* **対応**:
+  * WordPress Playground（シームレスモード・1280×800 px）で英語版 4 枚（`screenshot-1.png`〜`4.png`）および日本語版 4 枚（`screenshot-1-ja.png`〜`4-ja.png`）を撮影。
+  * `.wordpress-org/` へ保存して GitHub（`develop`）へコミット・プッシュ、あわせて `/Users/web83info/SVN/is-this-prod/assets/` へ配置して WordPress.org SVN へコミット。
+  * 作成ファイル: `.wordpress-org/screenshot-1.png`〜`4.png`, `.wordpress-org/screenshot-1-ja.png`〜`4-ja.png`
+  * 更新ファイル: `CHANGELOG.md`
+
+### 37. 拡張用アクションフックおよびサービスゲッターの追加
+* **指示**: Pro 連携用に無料版へ追加した拡張フック・ゲッターを `develop` ブランチへコミット。
+* **対応**:
+  * `includes/class-settings.php` に `is_this_prod_before_submit_button` / `is_this_prod_after_settings_page` アクションフックを追加。
+  * `includes/class-plugin.php` に `get_settings()` / `get_import_export()` ゲッターを追加。
+  * 更新ファイル: `includes/class-settings.php`, `includes/class-plugin.php`, `CHANGELOG.md`
+
+---
+
+## 2026-12-17
+
+### 38. v1.0.4 リリース（GitHub main）
+* **指示**: Pro 版のリリース ZIP ビルド（Step 3）に向けて、無料版の拡張フック・タブ保持・バッジ視認性改善を `v1.0.4` として GitHub の `main` ブランチへリリース。
+* **対応**:
+  * `is-this-prod.php` と `readme.txt` のバージョンを `1.0.4` へ更新。
+  * `develop` を `main` へマージし、タグ `v1.0.4` をプッシュ。
+  * 更新ファイル: `is-this-prod.php`, `readme.txt`, `CHANGELOG.md`
