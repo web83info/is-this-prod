@@ -2,6 +2,7 @@
 	'use strict';
 
 	var STORAGE_KEY = 'is_this_prod_active_tab';
+	var RESTORE_FLAG_KEY = 'is_this_prod_restore_tab';
 
 	function activateTab($tabs, $panels, envKey) {
 		var $targetTab = $tabs.filter('[data-env="' + envKey + '"]');
@@ -134,18 +135,36 @@
 			}
 		});
 
-		// Tab navigation with post-save restoration.
+		// Tab navigation with reliable post-save / reload restoration.
 		if ($tabs.length && $panels.length) {
 			var params = new URLSearchParams(window.location.search);
-			if (params.get('settings-updated') === 'true') {
-				try {
+			var isReload = false;
+			try {
+				var navEntries = window.performance && window.performance.getEntriesByType
+					? window.performance.getEntriesByType('navigation')
+					: [];
+				if (navEntries.length && navEntries[0].type === 'reload') {
+					isReload = true;
+				}
+			} catch (e) {
+				// Ignore performance API errors.
+			}
+
+			try {
+				var shouldRestore =
+					params.get('settings-updated') === 'true' ||
+					window.sessionStorage.getItem(RESTORE_FLAG_KEY) === '1' ||
+					isReload;
+
+				if (shouldRestore) {
 					var savedTab = window.sessionStorage.getItem(STORAGE_KEY);
 					if (savedTab) {
 						activateTab($tabs, $panels, savedTab);
 					}
-				} catch (e) {
-					// Ignore storage access errors.
+					window.sessionStorage.removeItem(RESTORE_FLAG_KEY);
 				}
+			} catch (e) {
+				// Ignore storage access errors.
 			}
 
 			$tabs.on('click', function (event) {
@@ -157,6 +176,19 @@
 					window.sessionStorage.setItem(STORAGE_KEY, envKey);
 				} catch (e) {
 					// Ignore storage access errors.
+				}
+			});
+
+			// Persist the currently active tab whenever any form on the settings page is submitted.
+			$('.wrap form').on('submit', function () {
+				var activeEnv = $tabs.filter('.nav-tab-active').data('env');
+				if (activeEnv) {
+					try {
+						window.sessionStorage.setItem(STORAGE_KEY, activeEnv);
+						window.sessionStorage.setItem(RESTORE_FLAG_KEY, '1');
+					} catch (e) {
+						// Ignore storage access errors.
+					}
 				}
 			});
 		}
