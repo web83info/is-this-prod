@@ -299,3 +299,10 @@
   * `.wordpress-org/` へ保存して GitHub（`develop`）へコミット・プッシュ、あわせて `/Users/web83info/SVN/is-this-prod/assets/` へ配置して WordPress.org SVN へコミット。
   * 作成ファイル: `.wordpress-org/screenshot-1.png`〜`4.png`, `.wordpress-org/screenshot-1-ja.png`〜`4-ja.png`
   * 更新ファイル: `CHANGELOG.md`
+
+### 37. 拡張用アクションフックおよびサービスゲッターの追加
+* **指示**: Pro 連携用に無料版へ追加した拡張フック・ゲッターを `develop` ブランチへコミット。
+* **対応**:
+  * `includes/class-settings.php` に `is_this_prod_before_submit_button` / `is_this_prod_after_settings_page` アクションフックを追加。
+  * `includes/class-plugin.php` に `get_settings()` / `get_import_export()` ゲッターを追加。
+  * 更新ファイル: `includes/class-settings.php`, `includes/class-plugin.php`, `CHANGELOG.md`

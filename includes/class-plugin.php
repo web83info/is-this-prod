@@ -117,4 +117,22 @@ class Plugin {
 	public function get_environment(): Environment {
 		return $this->environment;
 	}
+
+	/**
+	 * Get the Settings instance.
+	 *
+	 * @return Settings
+	 */
+	public function get_settings(): Settings {
+		return $this->settings;
+	}
+
+	/**
+	 * Get the Import_Export instance.
+	 *
+	 * @return Import_Export
+	 */
+	public function get_import_export(): Import_Export {
+		return $this->import_export;
+	}
 }
