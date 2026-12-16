@@ -4,7 +4,7 @@ Tags: environment, staging, production, admin bar, login
 Requires at least: 5.5
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.3
+Stable tag: 1.0.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -84,6 +84,11 @@ By default, your settings are preserved in case you reinstall the plugin. If you
 4. General visibility, debug override, and JSON import/export settings.
 
 == Changelog ==
+
+= 1.0.4 =
+* Preserved the currently selected environment tab after saving settings.
+* Improved contrast of the "Current" badge on the active environment tab.
+* Added settings page action hooks (`is_this_prod_before_submit_button`, `is_this_prod_after_settings_page`) and core service getters for extensibility.
 
 = 1.0.3 =
 * Removed bundled translation files so translations can be managed and distributed automatically via translate.wordpress.org.

@@ -306,3 +306,14 @@
   * `includes/class-settings.php` に `is_this_prod_before_submit_button` / `is_this_prod_after_settings_page` アクションフックを追加。
   * `includes/class-plugin.php` に `get_settings()` / `get_import_export()` ゲッターを追加。
   * 更新ファイル: `includes/class-settings.php`, `includes/class-plugin.php`, `CHANGELOG.md`
+
+---
+
+## 2026-12-17
+
+### 38. v1.0.4 リリース（GitHub main）
+* **指示**: Pro 版のリリース ZIP ビルド（Step 3）に向けて、無料版の拡張フック・タブ保持・バッジ視認性改善を `v1.0.4` として GitHub の `main` ブランチへリリース。
+* **対応**:
+  * `is-this-prod.php` と `readme.txt` のバージョンを `1.0.4` へ更新。
+  * `develop` を `main` へマージし、タグ `v1.0.4` をプッシュ。
+  * 更新ファイル: `is-this-prod.php`, `readme.txt`, `CHANGELOG.md`
