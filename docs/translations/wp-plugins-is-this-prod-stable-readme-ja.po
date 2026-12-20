@@ -1,0 +1,63 @@
+# Translation of Plugins - Is This Prod? - Stable Readme (latest release) in Japanese
+# This file is distributed under the same license as the Plugins - Is This Prod? - Stable Readme (latest release) package.
+msgid ""
+msgstr ""
+"PO-Revision-Date: 2026-12-20 21:20+0900\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"Language: ja_JP\n"
+"Project-Id-Version: Plugins - Is This Prod? - Stable Readme (latest release)\n"
+
+#. Short description.
+msgid "WordPress environment indicator that displays a color-coded Local, Development, Staging, or Production badge in the admin bar and login screen."
+msgstr "管理バーやログイン画面にローカル・開発・ステージング・本番の色分けバッジを表示する WordPress 環境インジケータープラグインです。"
+
+#. Found in description list item.
+msgid "<strong>Per-Environment Visibility</strong>: Turn the admin bar badge or login screen banner on or off individually for each environment. On Production, the admin bar badge is enabled by default for administrators only so you immediately know you are on a live site, while the login screen banner stays hidden by default to keep client-facing login pages clean."
+msgstr "<strong>環境ごとの表示切り替え</strong>: 管理バーのバッジとログイン画面のバナーを、環境ごとに個別にオン／オフできます。本番環境では、ライブサイトにいることをすぐ認識できるよう管理バーのバッジのみ管理者限定でデフォルト表示され、クライアント向けログイン画面をすっきり保つためログイン画面バナーはデフォルトで非表示になります。"
+
+#. Found in faq header.
+msgid "Why don't I see the badge?"
+msgstr "バッジが表示されないのはなぜですか ?"
+
+#. Found in faq paragraph.
+msgid "Check the following:"
+msgstr "以下の点を確認してください。"
+
+#. Found in faq list item.
+msgid "<strong>User role</strong>: By default, the admin bar badge is shown to <strong>Administrators only</strong>. If you are logged in as an Editor, Author, or another role, update <strong>Admin Bar Visibility</strong> under <strong>Settings &gt; Is This Prod? &gt; General</strong>."
+msgstr "<strong>ユーザー権限グループ</strong>: デフォルトでは、管理バーのバッジは<strong>管理者のみ</strong>に表示されます。編集者や投稿者などの権限でログインしている場合は、<strong>設定 &gt; Is This Prod? &gt; 一般</strong>の<strong>管理バーの表示対象</strong>を変更してください。"
+
+#. Found in faq list item.
+msgid "<strong>Production login screen</strong>: When <code>WP_ENVIRONMENT_TYPE</code> is not defined in <code>wp-config.php</code>, WordPress defaults to <code>production</code>. On Production, the <strong>admin bar badge</strong> is shown to administrators by default, while the <strong>login screen banner</strong> is hidden by default so client-facing login pages remain clean. You can enable or disable either option anytime under the <strong>Production</strong> tab in <strong>Settings &gt; Is This Prod?</strong>."
+msgstr "<strong>本番環境のログイン画面</strong>: <code>wp-config.php</code> に <code>WP_ENVIRONMENT_TYPE</code> が定義されていない場合、WordPress はデフォルトで <code>production</code>（本番）と判定します。本番環境では、<strong>管理バーのバッジ</strong>はデフォルトで管理者に表示されますが、クライアント向けログイン画面をすっきり保つため<strong>ログイン画面のバナー</strong>はデフォルトで非表示です。どちらも<strong>設定 &gt; Is This Prod?</strong> の<strong>本番</strong>タブからいつでもオン／オフを切り替えられます。"
+
+#. Found in faq list item.
+msgid "<strong>Admin bar disabled</strong>: Make sure the WordPress admin bar (Toolbar) is enabled in your user profile."
+msgstr "<strong>管理バー（ツールバー）が無効</strong>: ユーザープロフィールで WordPress のツールバー表示が有効になっているか確認してください。"
+
+#. Found in faq paragraph.
+msgid "Yes. On Production, the admin bar badge is visible to administrators only by default, and the login screen banner is hidden by default so clients logging into live sites are not shown environment notices. Each environment tab has independent checkboxes for <strong>Show in Admin Bar</strong> and <strong>Show on Login Screen</strong>, so you can also hide the Production admin bar badge completely if needed. Under <strong>General</strong>, you can choose which user roles see the admin bar badge (defaults to Administrators only). Technical details in the hover dropdown are always restricted to administrators by default."
+msgstr "はい。本番環境ではデフォルトで管理バーのバッジのみ管理者限定で表示され、クライアントがログインする画面に環境表示が出ないようログイン画面バナーはデフォルトで非表示になっています。各環境タブには<strong>管理バーに表示</strong>と<strong>ログイン画面に表示</strong>の独立したチェックボックスがあるため、必要に応じて本番の管理バーバッジも完全に非表示にできます。また、<strong>一般</strong>セクションで管理バーバッジを表示するユーザー権限グループを選択できます（デフォルトは管理者のみ）。ホバー時のドロップダウンに表示される技術情報は、デフォルトで常に管理者のみに制限されています。"
+
+#. Found in changelog list item.
+msgid "Changed the default on Production so the admin bar badge is visible to administrators out of the box, while keeping the login screen banner hidden by default for client-facing sites (existing saved settings are preserved)."
+msgstr "本番環境のデフォルト設定を変更し、インストール直後から管理者に管理バーのバッジが表示されるようにしました（クライアント向けログイン画面のバナーは引き続きデフォルト非表示、既存ユーザーの保存済み設定は維持されます）。"
+
+#. Found in changelog list item.
+msgid "Added a \"Why don't I see the badge?\" FAQ entry and improved plugin directory tags and short description."
+msgstr "FAQ に「バッジが表示されないのはなぜですか ?」を追加し、プラグインディレクトリのタグと短い説明文を改善しました。"
+
+#. Found in changelog list item.
+msgid "Preserved the currently selected environment tab after saving settings."
+msgstr "設定を保存したあとも、選択していた環境タブが維持されるようにしました。"
+
+#. Found in changelog list item.
+msgid "Improved contrast of the \"Current\" badge on the active environment tab."
+msgstr "選択中の環境タブに表示される「現在」バッジのコントラストを改善しました。"
+
+#. Found in changelog list item.
+msgid "Added settings page action hooks (<code>is_this_prod_before_submit_button</code>, <code>is_this_prod_after_settings_page</code>) and core service getters for extensibility."
+msgstr "拡張性向上のため、設定ページのアクションフック（<code>is_this_prod_before_submit_button</code>、<code>is_this_prod_after_settings_page</code>）とコアサービスのゲッターを追加しました。"
