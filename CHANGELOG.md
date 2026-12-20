@@ -317,3 +317,15 @@
   * `is-this-prod.php` と `readme.txt` のバージョンを `1.0.4` へ更新。
   * `develop` を `main` へマージし、タグ `v1.0.4` をプッシュ。
   * 更新ファイル: `is-this-prod.php`, `readme.txt`, `CHANGELOG.md`
+
+---
+
+## 2026-12-20
+
+### 39. Issue #2 対応（Option A）：本番環境の管理バーバッジをデフォルト表示へ変更＆readme.txt 検索性改善
+* **指示**: GitHub Issue #2（Production 判定時の初回体験が不可視になる問題）を Option A で実装し、`readme.txt` の検索性改善もあわせて対応。
+* **対応**:
+  * `includes/class-environment.php`: `production` のデフォルト `show_admin_bar` を `true` へ変更（`show_login` はクライアント向けログイン画面をクリーンに保つため `false` を維持。既存保存済み設定は上書きされない）。
+  * `readme.txt`: Tags に `environment indicator` を追加、短い説明文を `environment indicator` を含む検索性の高い表現へ改善（143 文字）、FAQ に「Why don't I see the badge?」を追加、本番デフォルト挙動の説明を更新。
+  * `docs/SPEC.md` および `CHANGELOG.md` を更新。
+  * 更新ファイル: `includes/class-environment.php`, `readme.txt`, `docs/SPEC.md`, `CHANGELOG.md`

@@ -261,7 +261,7 @@ class Environment {
 				'label'          => __( 'Production', 'is-this-prod' ),
 				'bg_color'       => '#d63638',
 				'text_color'     => '#ffffff',
-				'show_admin_bar' => false,
+				'show_admin_bar' => true,
 				'show_login'     => false,
 			),
 		);
