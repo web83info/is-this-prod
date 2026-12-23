@@ -329,3 +329,13 @@
   * `readme.txt`: Tags に `environment indicator` を追加、短い説明文を `environment indicator` を含む検索性の高い表現へ改善（143 文字）、FAQ に「Why don't I see the badge?」を追加、本番デフォルト挙動の説明を更新。
   * `docs/SPEC.md` および `CHANGELOG.md` を更新。
   * 更新ファイル: `includes/class-environment.php`, `readme.txt`, `docs/SPEC.md`, `CHANGELOG.md`
+
+---
+
+## 2026-12-23
+
+### 40. WordPress 7.2 動作確認済へ更新
+* **指示**: `Tested up to` を WordPress 7.2 へ更新。
+* **対応**:
+  * `readme.txt` の `Tested up to` を `7.1` → `7.2` へ更新。
+  * 更新ファイル: `readme.txt`, `CHANGELOG.md`
