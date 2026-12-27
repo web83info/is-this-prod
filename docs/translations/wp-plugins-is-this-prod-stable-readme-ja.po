@@ -61,3 +61,15 @@ msgstr "選択中の環境タブに表示される「現在」バッジのコン
 #. Found in changelog list item.
 msgid "Added settings page action hooks (<code>is_this_prod_before_submit_button</code>, <code>is_this_prod_after_settings_page</code>) and core service getters for extensibility."
 msgstr "拡張性向上のため、設定ページのアクションフック（<code>is_this_prod_before_submit_button</code>、<code>is_this_prod_after_settings_page</code>）とコアサービスのゲッターを追加しました。"
+
+#. Found in description list item.
+msgid "<code>is_this_prod_sensitive_query_params</code> — Extend or customize the list of sensitive query parameters stripped from environment switcher URLs."
+msgstr "<code>is_this_prod_sensitive_query_params</code> — 環境切り替え URL から除外する機密クエリパラメータの一覧を拡張・カスタマイズします。"
+
+#. Found in changelog list item.
+msgid "Security hardening: stripped sensitive query parameters (<code>_wpnonce</code>, <code>_wp_http_referer</code>, and password reset <code>key</code>) from environment switcher URLs so tokens are never carried over to another environment."
+msgstr "セキュリティ強化: 環境切り替え URL から機密クエリパラメータ（<code>_wpnonce</code>、<code>_wp_http_referer</code>、パスワードリセットの <code>key</code>）を除外し、別環境へトークンが引き継がれないようにしました。"
+
+#. Found in changelog list item.
+msgid "Added the <code>is_this_prod_sensitive_query_params</code> filter to customize stripped query parameters."
+msgstr "除外するクエリパラメータをカスタマイズできる <code>is_this_prod_sensitive_query_params</code> フィルターを追加しました。"
