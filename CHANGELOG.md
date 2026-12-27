@@ -339,3 +339,15 @@
 * **対応**:
   * `readme.txt` の `Tested up to` を `7.1` → `7.2` へ更新。
   * 更新ファイル: `readme.txt`, `CHANGELOG.md`
+
+---
+
+## 2026-12-27
+
+### 41. v1.0.6 リリース（環境切り替え URL の機密クエリパラメータ除去・Fixes #3）
+* **指示**: GitHub から pull したセキュリティ強化修正（`22b64ed`）を含め、`v1.0.6` としてリリース。
+* **対応**:
+  * 環境切り替え URL から `_wpnonce`・`_wp_http_referer`・パスワードリセット `key` を除外し、`is_this_prod_sensitive_query_params` フィルターを追加（`22b64ed`）。
+  * `is-this-prod.php`・`readme.txt` を `1.0.6` へ更新、日本語 readme `.po` へ `1.0.6` 変更履歴・フィルター説明を追記。
+  * GitHub（`main` / `v1.0.6`）および WordPress.org SVN（`trunk` / `tags/1.0.6`）へ公開。
+  * 更新ファイル: `is-this-prod.php`, `readme.txt`, `CHANGELOG.md`, `docs/translations/wp-plugins-is-this-prod-stable-readme-ja.po`

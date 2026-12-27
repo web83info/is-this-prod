@@ -159,7 +159,66 @@ class Environment {
 			$relative = '/' . ltrim( $relative, '/' );
 		}
 
-		return $target_base_url . $relative;
+		return $target_base_url . $this->strip_sensitive_query_params( $relative );
+	}
+
+	/**
+	 * Remove sensitive query parameters from a relative URL.
+	 *
+	 * Other parameters are preserved exactly as they appear, including
+	 * their order, encoding, and any repeated or array-style names.
+	 *
+	 * @param string $relative Relative URL (path, optionally with a query string).
+	 * @return string
+	 */
+	private function strip_sensitive_query_params( string $relative ): string {
+		$query_pos = strpos( $relative, '?' );
+		if ( false === $query_pos ) {
+			return $relative;
+		}
+
+		$path  = substr( $relative, 0, $query_pos );
+		$query = substr( $relative, $query_pos + 1 );
+		if ( '' === $query ) {
+			return $path;
+		}
+
+		/**
+		 * Filter the query parameters removed from environment switch URLs.
+		 *
+		 * @param string[] $params Parameter names to remove.
+		 */
+		$sensitive = apply_filters(
+			'is_this_prod_sensitive_query_params',
+			array( '_wpnonce', '_wp_http_referer', 'key' )
+		);
+		if ( ! is_array( $sensitive ) || array() === $sensitive ) {
+			return $relative;
+		}
+
+		$sensitive = array_map( 'strval', $sensitive );
+		$kept      = array();
+
+		foreach ( explode( '&', $query ) as $pair ) {
+			$name = $pair;
+			$eq   = strpos( $pair, '=' );
+			if ( false !== $eq ) {
+				$name = substr( $pair, 0, $eq );
+			}
+
+			// Compare the base name so array-style names (key[], key[x]) match too.
+			$name    = urldecode( $name );
+			$bracket = strpos( $name, '[' );
+			if ( false !== $bracket ) {
+				$name = substr( $name, 0, $bracket );
+			}
+
+			if ( ! in_array( $name, $sensitive, true ) ) {
+				$kept[] = $pair;
+			}
+		}
+
+		return array() === $kept ? $path : $path . '?' . implode( '&', $kept );
 	}
 
 	/**

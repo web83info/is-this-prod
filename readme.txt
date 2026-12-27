@@ -4,7 +4,7 @@ Tags: environment indicator, staging, production, admin bar, environment
 Requires at least: 5.5
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.5
+Stable tag: 1.0.6
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -39,6 +39,7 @@ Customize behavior from your theme or MU-plugin using the built-in filter hooks:
 * `is_this_prod_show_on_login` — Control whether the banner appears on the login screen.
 * `is_this_prod_show_dev_info` — Control who sees the hover developer info dropdown.
 * `is_this_prod_dev_info_items` — Add, edit, or reorder items in the hover developer info dropdown.
+* `is_this_prod_sensitive_query_params` — Extend or customize the list of sensitive query parameters stripped from environment switcher URLs.
 
 == Installation ==
 
@@ -92,6 +93,10 @@ By default, your settings are preserved in case you reinstall the plugin. If you
 4. General visibility, debug override, and JSON import/export settings.
 
 == Changelog ==
+
+= 1.0.6 =
+* Security hardening: stripped sensitive query parameters (`_wpnonce`, `_wp_http_referer`, and password reset `key`) from environment switcher URLs so tokens are never carried over to another environment.
+* Added the `is_this_prod_sensitive_query_params` filter to customize stripped query parameters.
 
 = 1.0.5 =
 * Changed the default on Production so the admin bar badge is visible to administrators out of the box, while keeping the login screen banner hidden by default for client-facing sites (existing saved settings are preserved).
